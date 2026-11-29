@@ -12,6 +12,17 @@ import ArrowUpRight from '../components/icons/ArrowUpRight.astro';
   compactTablet
 >
   <meta slot="head" name="robots" content="noindex" />
+  <!--
+    Like the Framer site, an address ending in "/" (for example /goa-edition/) goes to the page without it.
+    GitHub Pages can't do this on the server, so it happens here before the page shows.
+  -->
+  <script slot="head" is:inline>
+    (function () {
+      var p = location.pathname;
+      var pages = ['/goa-edition/', '/bali-edition/', '/contact-us/', '/privacy-policy/'];
+      if (pages.indexOf(p) !== -1) location.replace(p.slice(0, -1) + location.search + location.hash);
+    })();
+  </script>
   <PageHero title="Page not found" image="/images/pages/contact-hero.webp" alt="Bali coastline with a rock formation along the beach" />
   <section class="px-6 py-16 desktop:px-16 desktop:py-24">
     <p class="eyebrow">Error 404</p>
