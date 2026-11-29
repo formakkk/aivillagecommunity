@@ -1,0 +1,89 @@
+---
+// Home hero: full-height video with a dark overlay, the hero statement, next-stop line and apply button.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import ArrowUpRight from '../icons/ArrowUpRight.astro';
+import { hero } from '../../data/home';
+import { APPLY_URL } from '../../data/site';
+
+const has = (path: string) => existsSync(join(process.cwd(), 'public', path));
+const hasDesktop = has(hero.videoDesktop);
+const hasPhone = has(hero.videoPhone);
+const hasPoster = has(hero.poster);
+---
+
+<section id="hero" class="relative isolate flex h-[764px] flex-col justify-end overflow-hidden bg-terracota-shade-600 px-6 pt-10 pb-40 tablet:h-[812px] tablet:px-16">
+  {
+    (hasDesktop || hasPhone) && (
+      <video
+        class="absolute inset-0 -z-20 h-full w-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={hasPoster ? hero.poster : undefined}
+        aria-hidden="true"
+        data-hero-video
+      >
+        {hasPhone && <source src={hero.videoPhone} type="video/mp4" media="(max-width: 809px)" />}
+        {hasDesktop && <source src={hero.videoDesktop} type="video/mp4" />}
+      </video>
+    )
+  }
+  <!-- Dark overlay over the video (72%), in the darkest brand shade instead of pure black. -->
+  <div class="absolute inset-0 -z-10 bg-marroon-shade-800/72" aria-hidden="true"></div>
+
+  <h1 data-reveal="left" class="hero-statement max-w-[342px] text-off-white tablet:max-w-[720px]">
+    {
+      hero.lines.map((line) => (
+        <span class="block">
+          {line.map(([text, accent]) => (accent ? <span class="hero-accent">{text}</span> : text))}
+        </span>
+      ))
+    }
+  </h1>
+
+  <p data-reveal="up" class="mt-4 w-full border-b border-off-white-tint-800 pb-2 text-ui-14 leading-[1.6] text-off-white-tint-800 tablet:w-[326px] tablet:text-ui-16">
+    {hero.nextStop}
+  </p>
+
+  <div data-reveal="up" class="mt-6">
+    <a href={APPLY_URL} target="_blank" rel="noopener" class="glass-button group">
+      {hero.button}
+      <ArrowUpRight class="size-2.5 transition-transform duration-200 group-hover:rotate-45" />
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Styled like the LinkedIn banner: Sentient Light, key words in Carattere about 1.3 times larger. */
+  .hero-statement {
+    font-family: var(--font-sentient);
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1.3;
+  }
+  .hero-accent {
+    font-family: var(--font-carattere);
+    font-weight: 400;
+    font-size: 1.31em;
+    line-height: 1;
+  }
+  @media (min-width: 810px) {
+    .hero-statement {
+      font-size: 40px;
+      line-height: 1.2;
+    }
+  }
+</style>
+
+<script>
+  // Respect "reduce motion": pause the background video.
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+</script>

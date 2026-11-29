@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGE_META } from '../data/site';
+import Hero from '../components/home/Hero.astro';
+import Partners from '../components/home/Partners.astro';
+import Why from '../components/home/Why.astro';
+import Villages from '../components/home/Villages.astro';
+import WhyNow from '../components/home/WhyNow.astro';
+import Quote from '../components/home/Quote.astro';
+import Speakers from '../components/home/Speakers.astro';
+import Takeaway from '../components/home/Takeaway.astro';
+import Beyond from '../components/home/Beyond.astro';
+import JoinBali from '../components/home/JoinBali.astro';
+import { quote1, quote2 } from '../data/home';
+---
+
+<BaseLayout sentient title={PAGE_META.home.title} description={PAGE_META.home.description}>
+  <Hero />
+  <Partners />
+  <Why />
+  <Villages />
+  <WhyNow />
+  <Quote lines={[quote1.text]} author={quote1.author} variant="terracota" />
+  <Speakers />
+  <Takeaway />
+  <Quote lines={quote2.lines} author={quote2.author} variant="photo" image={quote2.image} />
+  <Beyond />
+  <JoinBali />
+</BaseLayout>

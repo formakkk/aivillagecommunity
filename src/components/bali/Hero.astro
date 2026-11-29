@@ -1,0 +1,31 @@
+---
+// Bali hero: resort photo under a 70% dark overlay, the edition name, dates and the apply button.
+import Photo from '../Photo.astro';
+import ArrowUpRight from '../icons/ArrowUpRight.astro';
+import { hero } from '../../data/bali';
+import { APPLY_URL } from '../../data/site';
+---
+
+<section id="hero" class="relative isolate flex h-[762px] flex-col justify-end overflow-hidden bg-marroon-shade-800 px-6 pb-[232px] desktop:px-16">
+  <Photo
+    src={hero.image.src}
+    alt={hero.image.alt}
+    loading="eager"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-right"
+  />
+  <div class="absolute inset-0 -z-10 bg-marroon-shade-800/70" aria-hidden="true"></div>
+
+  <h1>
+    <span class="block text-[36px] leading-[1.3] font-semibold tracking-[1px] text-off-white-tint-800 desktop:text-[48px]">{hero.name}</span>
+    <span class="block font-carattere text-[42px] leading-none tracking-[1px] text-terracota-tint-800 desktop:text-[58px]">{hero.edition}</span>
+  </h1>
+  <p data-reveal="up" class="mt-5 text-ui-14 leading-[1.6] text-off-white-tint-800 desktop:text-ui-16">{hero.dates}</p>
+
+  <div data-reveal="up" class="mt-6">
+    <a href={APPLY_URL} target="_blank" rel="noopener" class="glass-button group">
+      {hero.button}
+      <ArrowUpRight class="size-2.5 transition-transform duration-200 group-hover:rotate-45" />
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+  </div>
+</section>

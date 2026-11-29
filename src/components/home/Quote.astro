@@ -1,0 +1,49 @@
+---
+// A centred quote with a quotation mark and an italic attribution.
+// Variant "terracota" sits on the brand colour; variant "photo" sits on a full-width photo.
+import Photo from '../Photo.astro';
+import QuoteMark from '../icons/QuoteMark.astro';
+
+interface Props {
+  lines: string[];
+  author: string;
+  variant: 'terracota' | 'photo';
+  image?: { src: string; alt: string };
+}
+const { lines, author, variant, image } = Astro.props;
+const onPhoto = variant === 'photo';
+---
+
+<section
+  class:list={[
+    'relative isolate flex flex-col items-center justify-center overflow-hidden text-center',
+    onPhoto
+      ? 'h-[480px] px-6 desktop:h-[600px] desktop:px-[100px]'
+      : 'bg-terracota px-10 py-20 tablet:px-16 tablet:py-16',
+  ]}
+>
+  {
+    onPhoto && image && (
+      <>
+        <Photo src={image.src} alt={image.alt} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div class="absolute inset-0 -z-10 bg-marroon-shade-800/48" aria-hidden="true" />
+      </>
+    )
+  }
+  <QuoteMark data-reveal={onPhoto ? 'up' : undefined} class:list={['h-7 w-10 tablet:h-[34px] tablet:w-12', onPhoto ? 'text-terracota-tint-200' : 'text-off-white-tint-600']} />
+  <blockquote class="mt-7 tablet:mt-9">
+    <p data-reveal="up" data-reveal-delay={onPhoto ? 0.2 : 0} class:list={['quote-text max-w-[1312px]', onPhoto ? 'text-off-white-tint-800' : 'text-off-white-tint-600']}>
+      {lines.map((line) => <span class="block">{line}</span>)}
+    </p>
+    <footer
+      data-reveal="up"
+      data-reveal-delay={onPhoto ? 0.4 : 0}
+      class:list={[
+        'mt-7 text-[12px] leading-none tracking-[1px] italic tablet:mt-9 tablet:text-ui-16',
+        onPhoto ? 'text-yellow-tint-600' : 'text-off-white-tint-600',
+      ]}
+    >
+      {author}
+    </footer>
+  </blockquote>
+</section>

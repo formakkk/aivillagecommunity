@@ -1,0 +1,34 @@
+---
+// "Little moments": a sideways row of event photos, alternating wide and narrow, that you can drag through.
+import Photo from '../Photo.astro';
+import DragScroll from '../DragScroll.astro';
+import { moments } from '../../data/goa';
+---
+
+<section class="overflow-hidden bg-off-white-tint-600 py-20 desktop:py-[120px]">
+  <div class="flex flex-col gap-6 px-6 tablet:px-16">
+    <div data-reveal="up">
+      <p class="eyebrow">{moments.eyebrow}</p>
+      <h2 class="section-title mt-2 max-w-[652px]">{moments.title}</h2>
+    </div>
+    <p data-reveal="up" class="eyebrow mt-[17px] flex shrink-0 items-center gap-6 self-end text-ui-14! leading-none! tablet:mt-8" aria-hidden="true">
+      {moments.dragHint}
+      <svg class="h-[15px] w-[23px] tablet:h-5 tablet:w-8" viewBox="0 0 32 20" fill="currentColor" aria-hidden="true">
+        <path d="M1 1.8v16.4c0 .8.9 1.3 1.6.8L14.4 10.8c.6-.4.6-1.3 0-1.6L2.6 1C1.9.5 1 1 1 1.8Z"></path>
+        <path d="M17 1.8v16.4c0 .8.9 1.3 1.6.8l11.8-8.2c.6-.4.6-1.3 0-1.6L18.6 1c-.7-.5-1.6 0-1.6.8Z"></path>
+      </svg>
+    </p>
+  </div>
+
+  <ul data-reveal="up" class="mt-[35px] flex gap-6 overflow-x-auto px-6 tablet:mt-9 tablet:px-16" aria-label="Photos from the Goa edition" data-drag-scroll>
+    {
+      moments.photos.map((photo) => (
+        <li class:list={['shrink-0 snap-start', photo.wide ? 'w-[400px] tablet:w-[888px]' : 'w-40 tablet:w-80']}>
+          <Photo src={photo.src} alt={photo.alt} class="h-[300px] w-full rounded-[10px] object-cover tablet:h-[600px]" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<DragScroll />

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGE_META } from '../data/site';
+import PageHero from '../components/PageHero.astro';
+import PrivacyPolicy from '../components/PrivacyPolicy.astro';
+---
+
+<BaseLayout title={PAGE_META.privacy.title} description={PAGE_META.privacy.description} compactTablet>
+  <PageHero
+    title="Privacy Policy"
+    image="/images/pages/privacy-hero.webp"
+    alt="Bali coastline lined with coconut trees and the sea beyond"
+    tall
+  />
+  <PrivacyPolicy />
+</BaseLayout>

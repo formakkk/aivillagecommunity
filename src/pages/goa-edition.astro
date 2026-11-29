@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGE_META } from '../data/site';
+import Hero from '../components/goa/Hero.astro';
+import LookBack from '../components/goa/LookBack.astro';
+import Sessions from '../components/goa/Sessions.astro';
+import BeyondGoa from '../components/goa/BeyondGoa.astro';
+import Moments from '../components/goa/Moments.astro';
+import JoinBali from '../components/home/JoinBali.astro';
+---
+
+<BaseLayout title={PAGE_META.goa.title} description={PAGE_META.goa.description}>
+  <Hero />
+  <LookBack />
+  <Sessions />
+  <BeyondGoa />
+  <Moments />
+  <JoinBali />
+</BaseLayout>

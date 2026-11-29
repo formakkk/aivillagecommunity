@@ -1,0 +1,33 @@
+---
+// "What is Bali Edition?": temple photo beside four short answers.
+// Desktop: photo runs to the left edge and the bottom of the section. Phone and tablet: photo, then the answers.
+import Photo from '../Photo.astro';
+import { overview } from '../../data/bali';
+---
+
+<section class="pt-20 pb-20 desktop:pt-[88px] desktop:pb-0">
+  <div class="px-6 desktop:px-16">
+    <p data-reveal="up" class="eyebrow">{overview.eyebrow}</p>
+    <h2 data-reveal="up" class="section-title mt-2">{overview.title}</h2>
+  </div>
+
+  <div class="mt-14 grid gap-8 desktop:grid-cols-[minmax(0,634fr)_minmax(0,742fr)] desktop:gap-[108px]">
+    <div data-reveal="up" class="px-6 desktop:px-0">
+      <Photo
+        src={overview.image.src}
+        alt={overview.image.alt}
+        class="h-[200px] w-full rounded-tr-2xl object-cover desktop:h-[748px]"
+      />
+    </div>
+    <dl class="flex flex-col gap-11 px-6 desktop:pr-16 desktop:pl-0">
+      {
+        overview.items.map((item, i) => (
+          <div data-reveal="up" data-reveal-delay={i * 0.4} class="desktop:pr-6">
+            <dt class="item-title">{item.title}</dt>
+            <dd class="body-copy mt-4 text-ui-16!">{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

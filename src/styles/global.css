@@ -1,0 +1,267 @@
+/*
+  AI Village design tokens.
+  Source of truth: Figma page "Logo & Brand Assets" (Brand Colours and Brand Typefaces).
+  Only the five brand colours and their documented tints and shades are defined here.
+  Typefaces: Sora, Sentient and Carattere only.
+*/
+@import 'tailwindcss';
+
+/* Fonts are stored with the site (no third-party font server). Both are under the SIL Open Font License. */
+@import '@fontsource-variable/sora';
+@import '@fontsource/carattere/400.css';
+
+/* Sentient is used only for the home-page hero statement (approved decision 5). It loads from Fontshare's own
+   service (see src/layouts/BaseLayout.astro): its licence doesn't allow the font file in a public repository,
+   so never add Sentient font files to this project. */
+
+/* "wide:" = tablet size, except on pages that use the phone layout on tablet (body class "compact-tablet").
+   Pair it with "desktop:" for styles that should also apply on desktop. */
+@custom-variant wide {
+  @media (min-width: 810px) and (max-width: 1439.98px) {
+    :where(body:not(.compact-tablet)) & {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /* Remove Tailwind's default colours so only brand colours can be used. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Marroon */
+  --color-marroon: #3c1f1e;
+  --color-marroon-shade-200: #301918;
+  --color-marroon-shade-400: #241312;
+  --color-marroon-shade-600: #180c0c;
+  --color-marroon-shade-800: #0c0606;
+  --color-marroon-tint-200: #634c4b;
+  --color-marroon-tint-400: #8a7978;
+  --color-marroon-tint-600: #b1a5a5;
+  --color-marroon-tint-800: #d8d2d2;
+
+  /* Terracota */
+  --color-terracota: #9f3e20;
+  --color-terracota-shade-200: #7f321a;
+  --color-terracota-shade-400: #5f2513;
+  --color-terracota-shade-600: #40190d;
+  --color-terracota-shade-800: #200c06;
+  --color-terracota-tint-200: #b2654d;
+  --color-terracota-tint-400: #c58b79;
+  --color-terracota-tint-600: #d9b2a6;
+  --color-terracota-tint-800: #ecd8d2;
+
+  /* Yellow */
+  --color-yellow: #d4934d;
+  --color-yellow-shade-200: #aa763e;
+  --color-yellow-shade-400: #7f582e;
+  --color-yellow-shade-600: #553b1f;
+  --color-yellow-shade-800: #2a1d0f;
+  --color-yellow-tint-200: #dda971;
+  --color-yellow-tint-400: #e5be94;
+  --color-yellow-tint-600: #eed4b8;
+  --color-yellow-tint-800: #f6e9db;
+
+  /* Olive */
+  --color-olive: #76754e;
+  --color-olive-shade-200: #5e5e3e;
+  --color-olive-shade-400: #47462f;
+  --color-olive-shade-600: #2f2f1f;
+  --color-olive-shade-800: #181710;
+  --color-olive-tint-200: #919171;
+  --color-olive-tint-400: #adac95;
+  --color-olive-tint-600: #c8c8b8;
+  --color-olive-tint-800: #e4e3dc;
+
+  /* Off White */
+  --color-off-white: #eadbcb;
+  --color-off-white-shade-200: #bbafa2;
+  --color-off-white-shade-400: #8c837a;
+  --color-off-white-shade-600: #5e5851;
+  --color-off-white-shade-800: #2f2c29;
+  --color-off-white-tint-200: #eee2d5;
+  --color-off-white-tint-400: #f2e9e0;
+  --color-off-white-tint-600: #f7f1ea;
+  --color-off-white-tint-800: #fbf8f5;
+
+  /* Typefaces */
+  --font-*: initial;
+  --font-sora: 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-sentient: 'Sentient', ui-serif, Georgia, serif;
+  --font-carattere: 'Carattere', cursive;
+
+  /* Type scale from Figma (ratio 1.618). Figma lists sizes in pt; on screen 1 pt = 1 px. */
+  --text-*: initial;
+  --text-caption: 8px;
+  --text-body: 12px;
+  --text-eyebrow: 12px;
+  --text-subheading: 19px;
+  --text-h2: 31px;
+  --text-h1: 50px;
+  /* Sizes the live site uses for interface text (navigation, footer, fields). Kept as they are. */
+  --text-ui-14: 14px;
+  --text-ui-16: 16px;
+  --text-ui-18: 18px;
+  --text-ui-28: 28px;
+
+  /* Screen sizes, matching the Framer site: phone below 810 px, tablet 810–1439 px, desktop 1440 px and up. */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1440px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-off-white-tint-800);
+    color: var(--color-terracota-shade-600);
+    font-family: var(--font-sora);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    /* Elements sliding in from the side must not make the page scroll sideways. */
+    overflow-x: clip;
+  }
+
+  /* Keyboard users see where they are. */
+  :focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 3px;
+  }
+}
+
+/* Starting positions for the scroll reveals (see src/scripts/reveal.ts). */
+.js-reveal [data-reveal] {
+  opacity: 0;
+}
+.js-reveal [data-reveal='up'] {
+  transform: translateY(150px);
+}
+.js-reveal [data-reveal='left'] {
+  transform: translateX(-150px);
+}
+.js-reveal [data-reveal='right'] {
+  transform: translateX(150px);
+}
+.js-reveal [data-reveal='right-scale'] {
+  transform: translateX(150px) scale(0.7);
+}
+
+/* Respect "reduce motion" (approved improvement). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+  Shared text styles for page sections.
+  Headings use Sora from the Figma type scale (approved decision 3): section titles at H2 (31 px SemiBold),
+  item titles at Subheading (19 px Medium). Eyebrows and body text keep the live site's sizes.
+*/
+@layer components {
+  .eyebrow {
+    font-size: 12px;
+    line-height: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-terracota-shade-200);
+  }
+  .section-title {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--color-terracota-shade-600);
+    text-wrap: balance;
+  }
+  .item-title {
+    font-size: var(--text-subheading);
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--color-terracota-shade-200);
+  }
+  .body-copy {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-off-white-shade-800);
+  }
+  .quote-text {
+    font-size: var(--text-subheading);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  /* The glass-style button used on photos and video (Join Bali Edition, Apply Now). */
+  .glass-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-off-white-tint-800);
+    background-color: color-mix(in srgb, var(--color-yellow-tint-800) 24%, transparent);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: background-color 200ms;
+  }
+  /* On hover the glass fills with solid Terracota, as on the live site. */
+  .glass-button:hover {
+    background-color: var(--color-terracota);
+  }
+
+  /* Tablet sizes. Contact Us, Privacy Policy and Bali Edition keep the phone sizes on tablet, as on the live site
+     (their <body> has the class "compact-tablet"). Desktop always gets these sizes. */
+  @media (min-width: 810px) and (max-width: 1439.98px) {
+    :where(body:not(.compact-tablet)) .eyebrow {
+      font-size: 14px;
+      line-height: 14px;
+    }
+    :where(body:not(.compact-tablet)) .section-title {
+      font-size: var(--text-h2);
+      line-height: 1.2;
+    }
+    :where(body:not(.compact-tablet)) .body-copy {
+      font-size: 16px;
+    }
+    :where(body:not(.compact-tablet)) .quote-text {
+      font-size: var(--text-h2);
+    }
+    :where(body:not(.compact-tablet)) .glass-button {
+      padding: 16px 20px;
+      font-size: 16px;
+    }
+  }
+  @media (min-width: 1440px) {
+    .eyebrow {
+      font-size: 14px;
+      line-height: 14px;
+    }
+    .section-title {
+      font-size: var(--text-h2);
+      line-height: 1.2;
+    }
+    .body-copy {
+      font-size: 16px;
+    }
+    .quote-text {
+      font-size: var(--text-h2);
+    }
+    .glass-button {
+      padding: 16px 20px;
+      font-size: 16px;
+    }
+  }
+
+}

@@ -1,0 +1,35 @@
+---
+// "Four days. Four themes.": one rounded badge per day with its icon, then the theme and a short line.
+// Desktop: four columns. Phone and tablet: one centred column.
+import { journey } from '../../data/bali';
+import day01 from '../../assets/bali-days/day-01.svg?raw';
+import day02 from '../../assets/bali-days/day-02.svg?raw';
+import day03 from '../../assets/bali-days/day-03.svg?raw';
+import day04 from '../../assets/bali-days/day-04.svg?raw';
+
+const icons: Record<string, string> = { 'day-01': day01, 'day-02': day02, 'day-03': day03, 'day-04': day04 };
+---
+
+<section class="px-6 py-20 desktop:px-16 desktop:py-[100px]">
+  <p data-reveal="up" class="eyebrow">{journey.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2 desktop:max-w-[653px]">
+    {journey.title.map((line) => <span class="block">{line}</span>)}
+  </h2>
+
+  <ol class="mt-14 flex flex-col items-center gap-14 desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-6">
+    {
+      journey.days.map((day, i) => (
+        <li data-reveal="left" data-reveal-delay={i * 0.4} class="flex w-full flex-col items-center gap-6 text-center desktop:w-72">
+          <div class:list={['flex size-[136px] flex-col items-center justify-center gap-4 rounded-[40px]', day.color]}>
+            <span class="block h-10 w-10 [&_svg]:size-full" aria-hidden="true" set:html={icons[day.icon]} />
+            <span class="text-[19px] leading-none font-semibold tracking-[1.1px] text-off-white-tint-800 uppercase">{day.label}</span>
+          </div>
+          <div>
+            <h3 class="item-title">{day.title}</h3>
+            <p class="body-copy mt-3 text-ui-16!">{day.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

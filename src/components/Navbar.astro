@@ -1,0 +1,138 @@
+---
+// Site navigation, rebuilt from the live Framer navbar.
+// Desktop (1440 px and up): logo on the left, links on the right.
+// Tablet and phone (below 1440 px): logo and a menu button that opens the links in a panel.
+import Logo from './Logo.astro';
+import ArrowUpRight from './icons/ArrowUpRight.astro';
+import { APPLY_URL, NAV_LINKS } from '../data/site';
+
+const linkClass =
+  'text-terracota-shade-200 transition-colors duration-200 hover:text-terracota-shade-600 focus-visible:text-terracota-shade-600';
+---
+
+<header class="fixed inset-x-0 top-0 z-50" data-navbar>
+  <!-- Translucent bar: brand Yellow tint (#f6e9db) at 80% with a background blur, as on the live site. -->
+  <div
+    class="nav-bar bg-yellow-tint-800 opacity-80 backdrop-blur-[40px] transition-opacity duration-200 data-[open]:opacity-100"
+    data-nav-bar
+  >
+    <nav
+      aria-label="Main"
+      class="mx-auto flex h-20 items-start justify-between px-6 pt-4 desktop:items-center desktop:px-16 desktop:pt-0"
+    >
+      <a href="/" class="flex h-[52px] items-center desktop:h-auto" aria-label="AI Village home">
+        <Logo class="h-8 w-[127.6px] text-terracota-shade-200" />
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden items-center gap-10 desktop:flex">
+        {
+          NAV_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class:list={[linkClass, 'text-ui-14 leading-[1.6] font-medium tracking-[1px]']}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noopener"
+            class:list={[linkClass, 'group flex items-center gap-2 text-ui-14 leading-[1.6] font-medium tracking-[1px]']}
+          >
+            <span class="underline decoration-1 underline-offset-[6px]">Apply Now</span>
+            <ArrowUpRight class="size-[11px] transition-transform duration-200 group-hover:rotate-45" />
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Menu button (tablet and phone) -->
+      <button
+        type="button"
+        class="flex h-[52px] w-6 items-center justify-center text-terracota desktop:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-button
+      >
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <svg class="h-[19.2px] w-6" viewBox="0 0 24 19.2" fill="currentColor" aria-hidden="true" data-icon-open>
+          <rect y="0" width="24" height="3.2" rx="1.6"></rect>
+          <rect y="8" width="24" height="3.2" rx="1.6"></rect>
+          <rect y="16" width="24" height="3.2" rx="1.6"></rect>
+        </svg>
+        <svg
+          class="hidden size-[24.36px]"
+          viewBox="0 0 24.362 24.362"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.88"
+          stroke-linecap="round"
+          aria-hidden="true"
+          data-icon-close
+        >
+          <path d="M1.44 1.44 22.92 22.92M22.92 1.44 1.44 22.92"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menu panel (tablet and phone) -->
+    <div id="mobile-menu" class="hidden px-6 pt-[52px] pb-[120px] desktop:hidden" data-menu-panel>
+      <ul class="flex flex-col gap-10">
+        {
+          NAV_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class:list={[linkClass, 'block text-ui-18 leading-[17px] font-medium tracking-[1px]']}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={APPLY_URL}
+            target="_blank"
+            rel="noopener"
+            class:list={[linkClass, 'group inline-flex items-center gap-2 text-ui-18 leading-[18px] font-medium tracking-[1px]']}
+          >
+            <span class="underline decoration-1 underline-offset-[6px]">Apply Now</span>
+            <ArrowUpRight class="size-[13px] transition-transform duration-200 group-hover:rotate-45" />
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Opens and closes the tablet/phone menu.
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+  const bar = document.querySelector<HTMLElement>('[data-nav-bar]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  const iconOpen = document.querySelector<SVGElement>('[data-icon-open]');
+  const iconClose = document.querySelector<SVGElement>('[data-icon-close]');
+
+  function setOpen(open: boolean) {
+    if (!button || !panel || !bar) return;
+    button.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('hidden', !open);
+    bar.toggleAttribute('data-open', open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+  }
+
+  button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  // Close the panel if the window grows to desktop size.
+  window.matchMedia('(min-width: 1440px)').addEventListener('change', (e) => e.matches && setOpen(false));
+</script>

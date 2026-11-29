@@ -1,0 +1,24 @@
+---
+// "Beyond Goa": night photo of the venue with the closing text and four takeaways in Carattere.
+import Photo from '../Photo.astro';
+import { beyondGoa } from '../../data/goa';
+---
+
+<section class="relative isolate overflow-hidden px-6 py-14 tablet:min-h-[448px] tablet:px-16">
+  <Photo src={beyondGoa.image.src} alt={beyondGoa.image.alt} class="absolute inset-0 -z-10 h-full w-full object-cover" />
+
+  <p data-reveal="up" class="eyebrow text-off-white!">{beyondGoa.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2 max-w-[517px] text-off-white-tint-800!">{beyondGoa.title}</h2>
+  <p data-reveal="up" class="body-copy mt-10 max-w-[517px] text-marroon-tint-800! tablet:mt-5">{beyondGoa.text}</p>
+
+  <ul class="mt-14 grid gap-x-14 gap-y-5 tablet:w-max tablet:grid-flow-col tablet:grid-rows-2">
+    {
+      beyondGoa.takeaways.map((item, i) => (
+        <li data-reveal="up" data-reveal-delay={[0.2, 0.6, 0.4, 0.8][i]} class="flex items-center gap-4">
+          <span class="h-px w-10 rounded bg-yellow-tint-600" aria-hidden="true" />
+          <span class="font-carattere text-ui-28 leading-[1.2] text-marroon-tint-800">{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

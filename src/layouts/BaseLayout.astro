@@ -1,0 +1,148 @@
+---
+// The frame every page shares: page details for browsers and search engines, navbar, content, footer.
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, GA_MEASUREMENT_ID } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** On tablet, use the phone layout and text sizes (Contact Us, Privacy Policy, Bali Edition, as on the live site). */
+  compactTablet?: boolean;
+  /** Load the Sentient font (Home only, for the hero statement). */
+  sentient?: boolean;
+}
+
+const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION, compactTablet = false, sentient = false } = Astro.props;
+// The public address of this page, matching the live site: "/" for home, "/goa-edition" for the others.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(path || '/', Astro.site);
+// Picture shown when a page is shared (LinkedIn, WhatsApp, Slack…): the secondary logo on Terracota, approved by Ana.
+const shareImage = new URL('/og-image.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <!-- Extra tags a page needs in its head (for example, "noindex" on the page-not-found page). -->
+    <slot name="head" />
+    <meta name="theme-color" content="#f6e9db" />
+    {
+      sentient && (
+        <>
+          <!-- Sentient from Fontshare's official service: its licence doesn't allow the file in a public repository. -->
+          <link rel="preconnect" href="https://api.fontshare.com" />
+          <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+          <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@300&display=swap" data-sentient />
+        </>
+      )
+    }
+    <!-- Browser-tab and home-screen icon: the logomark in Off White on Terracota. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Link previews when the page is shared. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Village" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Village logo on a Terracota background" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      Google Analytics with cookie consent (Google consent mode, basic): nothing is sent to Google and no
+      cookies are set until the visitor clicks "Accept" in the cookie banner (src/components/ConsentBanner.astro).
+      The choice is remembered in this browser. Declining later removes the Google Analytics cookies.
+    -->
+    <script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
+      var KEY = 'aiv-cookie-consent';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+      var loaded = false;
+      function load() {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      }
+      function clearCookies() {
+        var host = location.hostname.replace(/^www\./, '');
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (name.indexOf('_ga') !== 0) return;
+          ['', '; domain=' + location.hostname, '; domain=.' + host].forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        });
+      }
+      var saved = null;
+      try {
+        saved = localStorage.getItem(KEY);
+      } catch (e) {}
+      if (saved === 'granted') load();
+      else if (saved !== 'denied') document.documentElement.classList.add('show-consent');
+      window.aivConsent = {
+        set: function (choice) {
+          try {
+            localStorage.setItem(KEY, choice);
+          } catch (e) {}
+          document.documentElement.classList.remove('show-consent');
+          if (choice === 'granted') load();
+          else {
+            gtag('consent', 'update', { analytics_storage: 'denied' });
+            clearCookies();
+          }
+        },
+        open: function () {
+          document.documentElement.classList.add('show-consent');
+        },
+      };
+    </script>
+    <!--
+      Turns on the scroll reveals (src/scripts/reveal.ts) unless the visitor asked to reduce motion.
+      If the reveal script hasn't started after 3 seconds, everything is shown, so no content stays hidden.
+    -->
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+        setTimeout(function () {
+          if (!window.__revealReady) document.documentElement.classList.remove('js-reveal');
+        }, 3000);
+      }
+    </script>
+  </head>
+  <body class:list={['flex min-h-screen flex-col', compactTablet && 'compact-tablet']}>
+    <ConsentBanner />
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>

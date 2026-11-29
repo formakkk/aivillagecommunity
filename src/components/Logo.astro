@@ -1,0 +1,11 @@
+---
+// The Primary (horizontal) logo from the Figma brand page. It takes the colour of the text around it.
+import logo from '../assets/logo-primary.svg?raw';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span class:list={['block [&>svg]:block [&>svg]:h-full [&>svg]:w-full', className]} set:html={logo} />

@@ -1,0 +1,24 @@
+---
+// The old Framer page /application-submitted is not rebuilt: applications go through the Google Form (Ana's decision,
+// 27 Nov 2026). Visitors with an old link are sent straight to the form. GitHub Pages can't redirect on the
+// server, so this tiny page does it in the browser.
+import { APPLY_URL } from '../data/site';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apply | AI Village</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={APPLY_URL} />
+    <meta http-equiv="refresh" content={`0; url=${APPLY_URL}`} />
+    <script is:inline define:vars={{ url: APPLY_URL }}>
+      location.replace(url);
+    </script>
+  </head>
+  <body>
+    <p>The application form has moved. <a href={APPLY_URL}>Open the AI Village application form</a>.</p>
+  </body>
+</html>

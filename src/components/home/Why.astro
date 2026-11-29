@@ -1,0 +1,33 @@
+---
+// "The Why": text on the left, photo on the right with large rounded corners (stacked on phone).
+import Photo from '../Photo.astro';
+import { why } from '../../data/home';
+---
+
+<section class="bg-off-white-tint-600 px-6 pb-[88px] tablet:grid tablet:grid-cols-2 tablet:items-center tablet:pr-0 tablet:pb-0 tablet:pl-16 desktop:grid-cols-[minmax(0,1fr)_628px]">
+  <div class="py-0 tablet:max-w-[462px] tablet:pr-9 tablet:py-16 desktop:max-w-[600px] desktop:pr-0">
+    <p data-reveal="up" class="eyebrow">{why.eyebrow}</p>
+    <h2 data-reveal="up" class="section-title mt-2">{why.title}</h2>
+    <div class="mt-8 flex flex-col gap-6 tablet:gap-[25px]">
+      {why.paragraphs.map((text) => <p class="body-copy text-ui-16!">{text}</p>)}
+    </div>
+  </div>
+  <Photo
+    src={why.image.src}
+    alt={why.image.alt}
+    data-reveal="right-scale"
+    class="why-photo mt-12 h-[397px] w-full object-cover tablet:mt-0 tablet:h-[508px] desktop:h-[727px]"
+  />
+</section>
+
+<style>
+  /* Rounded on three corners; the bottom-right corner stays square. */
+  :global(.why-photo) {
+    border-radius: 120px 120px 0 120px;
+  }
+  @media (min-width: 810px) {
+    :global(.why-photo) {
+      border-radius: 200px 200px 0 200px;
+    }
+  }
+</style>

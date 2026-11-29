@@ -1,0 +1,35 @@
+---
+// "Invest In Yourself": portrait photo, what's included and the fee, with a dark strip carrying the logomark outline.
+// Desktop: photo | Terracota panel | strip, side by side. Phone and tablet: stacked.
+import Photo from '../Photo.astro';
+import logomarkOutline from '../../assets/logomark-outline.svg?raw';
+import { pricing } from '../../data/bali';
+---
+
+<section class="flex flex-col bg-terracota-shade-600 desktop:min-h-[711px] desktop:flex-row">
+  <Photo src={pricing.image.src} alt={pricing.image.alt} class="h-[300px] w-full object-cover desktop:h-auto desktop:min-w-0 desktop:flex-1" />
+
+  <div class="bg-terracota px-6 py-16 desktop:w-[662px] desktop:shrink-0 desktop:p-[72px]">
+    <p data-reveal="up" class="eyebrow text-off-white!">{pricing.eyebrow}</p>
+    <h2 data-reveal="up" class="section-title mt-2 text-off-white-tint-800!">{pricing.title}</h2>
+
+    <ul class="mt-14">
+      {
+        pricing.includes.map((item, i) => (
+          <li data-reveal="left" data-reveal-delay={[0, 0, 0, 0.4, 0.6][i]} class="flex gap-4 border-b border-off-white/16 py-3 text-ui-16 leading-[1.6] text-off-white-tint-800 last:border-b-0">
+            <span class="mt-[11px] size-1 shrink-0 rounded-full bg-off-white-tint-800" aria-hidden="true" />
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+
+    <p data-reveal="left" data-reveal-delay="1.4" class="eyebrow mt-14 text-off-white!">{pricing.feeLabel}</p>
+    <p data-reveal="left" data-reveal-delay="1.5" class="mt-4 text-[40px] leading-[1.2] font-semibold text-off-white-tint-800">{pricing.fee}</p>
+    <p data-reveal="left" data-reveal-delay="1.6" class="mt-2 text-ui-16 leading-[1.6] text-off-white-tint-800">{pricing.feeNote}</p>
+  </div>
+
+  <div class="grid h-[97px] place-items-center desktop:h-auto desktop:w-[98px] desktop:shrink-0" aria-hidden="true">
+    <span class="block w-[98px] text-yellow-tint-800 [&_svg]:h-auto [&_svg]:w-full" set:html={logomarkOutline} />
+  </div>
+</section>

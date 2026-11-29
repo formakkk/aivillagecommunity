@@ -1,0 +1,25 @@
+---
+// "Village Experience": six cards over a full-bleed pool photo (three by two on desktop, stacked below).
+import Photo from '../Photo.astro';
+import { experience } from '../../data/bali';
+---
+
+<section class="relative isolate overflow-hidden px-6 py-20 desktop:px-16 desktop:py-[120px]">
+  <Photo src={experience.image.src} alt={experience.image.alt} class="absolute inset-0 -z-10 h-full w-full object-cover" />
+
+  <p data-reveal="up" class="eyebrow text-off-white!">{experience.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2 text-off-white-tint-800!">{experience.title}</h2>
+
+  <ul class="mt-10 grid gap-12 desktop:mt-14 desktop:grid-cols-3 desktop:gap-x-12 desktop:gap-y-14">
+    {
+      experience.items.map((item, i) => (
+        <li data-reveal="up" data-reveal-delay={(i % 3) * 0.4} class="rounded-xl bg-off-white-tint-800 p-8 shadow-[0_2px_8px_0_color-mix(in_srgb,var(--color-terracota-shade-200)_16%,transparent)] desktop:px-12">
+          <h3 class="item-title">
+            {item.title.map((line) => <span class="desktop:block">{line} </span>)}
+          </h3>
+          <p class="body-copy mt-3 text-ui-16!">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

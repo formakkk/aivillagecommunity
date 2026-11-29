@@ -1,0 +1,45 @@
+---
+// "Our Next Villages": three edition cards. Bali links to its page; the others are coming soon.
+import Photo from '../Photo.astro';
+import { villages } from '../../data/home';
+// Cards slide in from the left one after another, Madrid first, as on the live site.
+const revealDelay = (place: string) => (place.startsWith('Madrid') ? 0.2 : place.startsWith('London') ? 0.4 : 0.6);
+---
+
+<section class="bg-off-white-tint-600 px-6 py-[88px] tablet:px-16 tablet:py-20 desktop:py-[120px]">
+  <p data-reveal="up" class="eyebrow">{villages.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2">{villages.title}</h2>
+
+  <ul class="mt-10 grid grid-cols-1 gap-9 tablet:mt-14 tablet:grid-cols-3 tablet:gap-14 desktop:flex desktop:justify-between desktop:gap-0">
+    {
+      villages.items.map((v) => {
+        const Tag = v.href ? 'a' : 'div';
+        return (
+          <li data-reveal="left" data-reveal-delay={revealDelay(v.place)} class="desktop:w-[360px]">
+            <Tag href={v.href} class:list={['block', v.href && 'group']}>
+              <div class="relative overflow-hidden rounded-2xl">
+                <Photo
+                  src={v.image.src}
+                  alt={v.image.alt}
+                  class="aspect-[342/180] w-full object-cover tablet:aspect-square"
+                />
+                {!v.open && <div class="absolute inset-0 bg-marroon-shade-800/48" aria-hidden="true" />}
+              </div>
+              <h3 class:list={['item-title mt-4', v.open ? 'text-terracota!' : 'text-off-white-shade-800!']}>{v.place}</h3>
+              <p class="body-copy mt-1">{v.date}</p>
+              <p class:list={['mt-4 flex items-center gap-2 text-ui-14 leading-[1.6] tablet:text-ui-16', v.open ? 'text-terracota' : 'text-marroon']}>
+                <span
+                  class:list={['grid size-5 place-items-center rounded-full', v.open ? 'bg-terracota-tint-400' : 'bg-marroon-tint-800']}
+                  aria-hidden="true"
+                >
+                  <span class:list={['size-3 rounded-full', v.open ? 'bg-terracota' : 'bg-marroon']} />
+                </span>
+                {v.status}
+              </p>
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

@@ -1,0 +1,19 @@
+---
+// "Why now?": three short points, in columns on desktop and stacked on smaller screens.
+import { whyNow } from '../../data/home';
+---
+
+<section class="bg-off-white-tint-800 px-6 py-20 tablet:px-16 desktop:py-[120px]">
+  <p data-reveal="up" class="eyebrow">{whyNow.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2">{whyNow.title}</h2>
+  <ul class="mt-10 flex flex-col gap-10 tablet:mt-14 desktop:flex-row desktop:justify-between desktop:gap-0">
+    {
+      whyNow.items.map((item) => (
+        <li data-reveal="up" class="desktop:w-[336px]">
+          <h3 data-reveal="up" data-reveal-delay="0.4" class="item-title">{item.title}</h3>
+          <p data-reveal="up" data-reveal-delay="0.6" class="body-copy mt-3">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
