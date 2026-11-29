@@ -1,0 +1,40 @@
+# Publishes the website to GitHub Pages every time a change is merged into `main`.
+# This is the only GitHub Actions workflow in this project (Ana's decision, 29 Nov 2026): it builds the site
+# and publishes it. Nothing else. No secrets are needed.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  # Lets the team publish again by hand from the Actions tab on GitHub.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a publish that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+      - name: Install, build and upload the site
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

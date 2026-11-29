@@ -1,0 +1,63 @@
+---
+// Cookie banner for Google Analytics (approved by Ana, 29 Nov 2026).
+// Google Analytics only loads after the visitor clicks "Accept". The choice is remembered in the browser,
+// and the "Cookie settings" link in the footer opens this banner again so the visitor can change it.
+// The logic lives in src/layouts/BaseLayout.astro (window.aivConsent), so a returning visitor who accepted
+// is counted straight away, before the rest of the page loads.
+import ArrowUpRight from './icons/ArrowUpRight.astro';
+---
+
+<section
+  id="cookie-banner"
+  data-consent-banner
+  aria-label="Cookie choice"
+  class="fixed inset-x-4 bottom-4 z-[60] hidden rounded-2xl bg-marroon p-6 text-off-white-tint-800 shadow-[0_12px_40px_rgb(12_6_6/0.35)] desktop:right-auto desktop:bottom-6 desktop:left-6 desktop:w-[440px]"
+>
+  <p class="text-ui-14 leading-[1.6]">
+    We use Google Analytics cookies to count visits and see which pages are useful. They are only set if you accept.{' '}
+    <a href="/privacy-policy#cookies-and-analytics" class="underline underline-offset-2 hover:text-yellow-tint-400">Read our Privacy Policy</a>.
+  </p>
+  <div class="mt-5 flex gap-3">
+    <button
+      type="button"
+      data-consent="granted"
+      class="group flex h-11 items-center justify-center gap-2 rounded-[10px] bg-off-white-tint-800 px-5 text-ui-14 leading-[1.6] text-terracota-shade-400 transition-colors duration-200 hover:bg-terracota hover:text-off-white-tint-800"
+    >
+      Accept
+      <ArrowUpRight class="size-2.5 transition-transform duration-200 group-hover:rotate-45" />
+    </button>
+    <button
+      type="button"
+      data-consent="denied"
+      class="flex h-11 items-center justify-center rounded-[10px] px-5 text-ui-14 leading-[1.6] ring-1 ring-off-white-tint-800/60 transition-colors duration-200 ring-inset hover:bg-off-white-tint-800/10"
+    >
+      Decline
+    </button>
+  </div>
+</section>
+
+<style>
+  :global(html.show-consent) [data-consent-banner] {
+    display: block;
+  }
+  [data-consent-banner] button:focus-visible,
+  [data-consent-banner] a:focus-visible {
+    outline: 2px solid var(--color-yellow);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  type Consent = { set(choice: 'granted' | 'denied'): void; open(): void };
+  const consent = (window as unknown as { aivConsent?: Consent }).aivConsent;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-consent]')) {
+    button.addEventListener('click', () => consent?.set(button.dataset.consent as 'granted' | 'denied'));
+  }
+  for (const link of document.querySelectorAll<HTMLElement>('[data-consent-open]')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      consent?.open();
+      document.querySelector<HTMLElement>('[data-consent="granted"]')?.focus();
+    });
+  }
+</script>

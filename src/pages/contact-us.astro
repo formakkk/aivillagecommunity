@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGE_META } from '../data/site';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title={PAGE_META.contact.title} description={PAGE_META.contact.description} compactTablet>
+  <PageHero title="Contact Us" image="/images/pages/contact-hero.webp" alt="Bali coastline with a rock formation along the beach" />
+  <ContactForm />
+</BaseLayout>

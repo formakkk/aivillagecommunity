@@ -1,0 +1,43 @@
+---
+// "Take away": title and a large logomark on the left, four outcomes on the right, on Terracota.
+import logomark from '../../assets/logomark.svg?raw';
+import { takeaway } from '../../data/home';
+
+// "**Formak Estudio**" in the text is shown in bold.
+const parts = (text: string) => text.split(/\*\*(.+?)\*\*/g);
+---
+
+<section class="relative isolate overflow-hidden bg-terracota px-6 py-20 tablet:px-16 desktop:grid desktop:grid-cols-[696px_480px] desktop:justify-between desktop:py-[100px]">
+  <div>
+    <p data-reveal="up" class="eyebrow text-off-white!">{takeaway.eyebrow}</p>
+    <h2 data-reveal="up" class="section-title mt-2 text-off-white-tint-800! desktop:max-w-[696px]">{takeaway.title}</h2>
+    <!-- Large outline of the AV logomark, Off White on Terracota (decorative). -->
+    <div
+      class="takeaway-mark absolute opacity-50 top-[92px] right-[-92px] -z-10 w-[184px] text-off-white tablet:top-[100px] tablet:right-[-72px] tablet:w-[432px] desktop:static desktop:z-auto desktop:mt-24 desktop:ml-24"
+      aria-hidden="true"
+      set:html={logomark}
+    />
+  </div>
+
+  <ul class="mt-10 tablet:mt-14 desktop:mt-0">
+    {
+      takeaway.items.map((item, i) => (
+        <li data-reveal="up">
+          {i > 0 && <span class="my-[30px] block h-px w-full bg-terracota-tint-200 desktop:w-[379px]" aria-hidden="true" />}
+          <h3 class="item-title text-off-white-tint-800!">{item.title}</h3>
+          <p data-reveal="up" data-reveal-delay="0.6" class="body-copy mt-3 text-off-white-tint-800!">
+            {parts(item.text).map((part, j) => (j % 2 ? <strong class="font-bold">{part}</strong> : part))}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .takeaway-mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

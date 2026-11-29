@@ -1,0 +1,70 @@
+---
+// "Beyond the village": three large cards on a textured Terracota background, with outlined numbers.
+// As on the live site, while scrolling the heading stays pinned 120 px from the top and each card pins 256 px
+// from the top, so the next card slides up and stacks over the previous one.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { beyond } from '../../data/home';
+
+const hasTexture = existsSync(join(process.cwd(), 'public', beyond.background));
+const cardStyle = hasTexture ? `background-image:url(${beyond.background})` : undefined;
+---
+
+<section class="bg-off-white-tint-800 px-6 py-20 tablet:px-16 desktop:py-[120px]">
+  <div>
+    <div class="sticky top-[120px] z-[1]">
+      <p data-reveal="up" class="eyebrow">{beyond.eyebrow}</p>
+      <h2 data-reveal="up" class="section-title mt-2">{beyond.title}</h2>
+    </div>
+
+    <ol class="mt-10 flex flex-col gap-14 tablet:mt-14">
+      {
+        beyond.items.map((item) => (
+          <li
+            data-reveal="up"
+            class="beyond-card sticky top-64 z-[1] flex flex-col justify-center rounded-[40px] bg-terracota bg-cover bg-center px-12 py-8 text-off-white-tint-800 tablet:min-h-[305px] desktop:min-h-[272px] desktop:flex-row desktop:items-center desktop:px-14 desktop:py-0"
+            style={cardStyle}
+          >
+            <span class="beyond-number" aria-hidden="true">
+              {item.number}
+            </span>
+            <h3 class="beyond-title mt-3 desktop:mt-0 desktop:ml-20 desktop:shrink-0 desktop:whitespace-nowrap">{item.title}</h3>
+            <p data-reveal="up" data-reveal-delay="0.6" class="body-copy mt-3 text-off-white-tint-800! desktop:mt-0 desktop:ml-auto desktop:w-[616px] desktop:pl-10">{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Outlined numbers (2 px Off White outline, no fill), as on the live site. */
+  .beyond-number {
+    font-family: var(--font-sora);
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 1.1;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-off-white-tint-800);
+  }
+  .beyond-title {
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  @media (min-width: 810px) {
+    .beyond-number {
+      font-size: 88px;
+    }
+    .beyond-title {
+      font-size: var(--text-h1);
+      line-height: 1.1;
+    }
+  }
+  @media (min-width: 1440px) {
+    .beyond-number {
+      font-size: 102px;
+      width: 0.7em;
+    }
+  }
+</style>

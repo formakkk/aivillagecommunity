@@ -1,0 +1,62 @@
+---
+// Shared behaviour for sideways rows you can drag with a mouse (Home "Meet the Mentors", Goa "Little moments").
+// Add data-drag-scroll to the scrolling list and include <DragScroll /> once in the section.
+// Touch screens and trackpads scroll natively.
+---
+
+<style is:global>
+  [data-drag-scroll] {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  [data-drag-scroll]::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 810px) {
+    [data-drag-scroll] {
+      scroll-padding-inline: 64px;
+    }
+  }
+  /* Keyboard users can focus the row and scroll it with the arrow keys; the outline shows only for keyboard focus. */
+  [data-drag-scroll]:focus-visible {
+    outline: 2px solid var(--color-terracota);
+    outline-offset: 4px;
+  }
+  [data-drag-scroll][data-dragging] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+</style>
+
+<script>
+  for (const track of document.querySelectorAll<HTMLElement>('[data-drag-scroll]')) {
+    // Lets keyboard users reach the row and scroll it with the arrow keys.
+    if (!track.hasAttribute('tabindex')) track.tabIndex = 0;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+      moved = false;
+      track.setPointerCapture(e.pointerId);
+      track.setAttribute('data-dragging', '');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!track.hasAttribute('data-dragging')) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      track.scrollLeft = startScroll - dx;
+    });
+    const end = () => track.removeAttribute('data-dragging');
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('click', (e) => moved && e.preventDefault(), true);
+    // Stop the browser's own image dragging from interrupting the drag.
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+</script>

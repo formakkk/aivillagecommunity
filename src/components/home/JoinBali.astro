@@ -1,0 +1,45 @@
+---
+// "Join Bali": photo banner with an apply button, followed by three steps in a white panel.
+import Photo from '../Photo.astro';
+import ArrowUpRight from '../icons/ArrowUpRight.astro';
+import { joinBali } from '../../data/home';
+import { APPLY_URL } from '../../data/site';
+
+interface Props {
+  /** Page-specific wording for the banner; the steps are the same everywhere. */
+  eyebrow?: string;
+  title?: string;
+  button?: string;
+}
+const { eyebrow = joinBali.eyebrow, title = joinBali.title, button = joinBali.button } = Astro.props;
+---
+
+<section class="bg-off-white-tint-600 px-6 py-20 wide:px-16 desktop:px-16 desktop:py-[120px]">
+  <div data-reveal="up" class="relative isolate flex min-h-[219px] flex-col justify-center overflow-hidden rounded-t-xl px-6 py-8 wide:min-h-[344px] wide:rounded-t-2xl wide:px-16 desktop:min-h-[262px] desktop:rounded-t-2xl desktop:px-16 desktop:flex-row desktop:items-center desktop:justify-between desktop:py-0">
+    <Photo src={joinBali.image.src} alt={joinBali.image.alt} class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-marroon-shade-800/48" aria-hidden="true"></div>
+    <div>
+      <p data-reveal="up" class="eyebrow text-off-white!">{eyebrow}</p>
+      <h2 data-reveal="up" class="section-title mt-2 max-w-[458px] text-off-white-tint-800!">{title}</h2>
+    </div>
+    <div class="mt-4 wide:mt-6 desktop:mt-0">
+      <a href={APPLY_URL} target="_blank" rel="noopener" class="glass-button group">
+        {button}
+        <ArrowUpRight class="size-2.5 transition-transform duration-200 group-hover:rotate-45" />
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+
+  <ol class="grid overflow-hidden rounded-b-xl bg-off-white-tint-800 wide:rounded-b-2xl desktop:rounded-b-2xl desktop:grid-cols-3">
+    {
+      joinBali.steps.map((step, i) => (
+        <li data-reveal="up" data-reveal-delay={i * 0.4} class:list={['px-6 py-8 wide:px-8 wide:py-6 desktop:px-14 desktop:pt-10 desktop:pb-14', i > 0 && 'border-t border-off-white-tint-400 desktop:border-t-0 desktop:border-l']}>
+          <p class="text-ui-14 leading-[1.4] font-semibold tracking-[-0.04em] text-terracota-shade-600 wide:text-ui-18 desktop:text-ui-18">{step.number}</p>
+          <h3 class="item-title mt-2">{step.title}</h3>
+          <p class="body-copy mt-4">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

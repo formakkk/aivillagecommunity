@@ -1,0 +1,121 @@
+---
+// "Inside the Residency": six formats, one shown at a time.
+// Desktop: a row of tabs above the photo card. Phone and tablet: the card with previous/next arrows and the format's name
+// above the photo, as on the live site.
+import Photo from '../Photo.astro';
+import { residency } from '../../data/bali';
+
+const chevron =
+  'M2.3 7.094 7.711 12.506c.184.184.278.415.283.694.004.278-.09.514-.283.706a.95.95 0 0 1-.7.289.95.95 0 0 1-.7-.289L.3 7.8A.9.9 0 0 1 .075 7.469 1 1 0 0 1 0 7.094c0-.13.025-.255.075-.375A.9.9 0 0 1 .3 6.389L6.311.289A.95.95 0 0 1 7.011 0c.274 0 .508.096.7.289.193.192.29.425.29.7 0 .274-.097.508-.29.7L2.3 7.094Z';
+---
+
+<section class="px-6 py-20 desktop:px-16 desktop:py-[100px]" data-residency>
+  <p data-reveal="up" class="eyebrow">{residency.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2">{residency.title}</h2>
+
+  <!-- Desktop tabs -->
+  <div data-reveal="up" data-reveal-delay="0.4" class="mt-14 hidden justify-center desktop:flex">
+    <div role="tablist" aria-label={residency.title} class="flex items-center rounded-full bg-off-white-tint-600 p-1">
+      {
+        residency.items.map((item, i) => (
+          <>
+            {i > 0 && <span class="residency-divider h-3 w-px bg-marroon-tint-600" aria-hidden="true" />}
+            <button
+              type="button"
+              role="tab"
+              id={`residency-tab-${i}`}
+              aria-controls={`residency-panel-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class="residency-tab cursor-pointer rounded-full px-5 py-[15px] text-ui-16 leading-[1.6] text-off-white-shade-600 transition-colors aria-selected:bg-off-white-tint-800 aria-selected:text-off-white-shade-800"
+            >
+              {item.label}
+            </button>
+          </>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Photo card -->
+  <div data-reveal="up" data-reveal-delay="0.4" class="relative mx-auto mt-10 flex h-[380px] items-start justify-center rounded-[48px] bg-off-white-tint-600 px-6 pt-10 pb-6 desktop:h-auto desktop:w-[544px] desktop:px-8 desktop:pb-10">
+    <button type="button" class="residency-step absolute top-1/2 left-6 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center text-off-white-shade-800 desktop:hidden" data-step="-1">
+      <svg class="h-3.5 w-2" viewBox="0 0 8 14.195" fill="currentColor" aria-hidden="true"><path d={chevron}></path></svg>
+      <span class="sr-only">Previous format</span>
+    </button>
+
+    {
+      residency.items.map((item, i) => (
+        <div
+          id={`residency-panel-${i}`}
+          role="tabpanel"
+          aria-labelledby={`residency-tab-${i}`}
+          class="residency-panel flex w-[230px] flex-col items-center gap-6 tablet:w-full tablet:px-8 desktop:w-[480px] desktop:gap-8 desktop:px-0"
+          hidden={i !== 0}
+        >
+          <h3 class="item-title text-center text-terracota! desktop:sr-only">{item.label}</h3>
+          <Photo
+            src={item.image.src}
+            alt={item.image.alt}
+            class="residency-photo h-[148px] w-full rounded-[20px] object-cover tablet:w-[320px] desktop:h-[280px] desktop:w-[440px] desktop:rounded-[32px]"
+          />
+          <p class="text-center text-ui-14 leading-[1.6] text-off-white-shade-800 desktop:text-ui-16">{item.text}</p>
+        </div>
+      ))
+    }
+
+    <button type="button" class="residency-step absolute top-1/2 right-6 grid size-11 translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center text-off-white-shade-800 desktop:hidden" data-step="1">
+      <svg class="h-3.5 w-2 rotate-180" viewBox="0 0 8 14.195" fill="currentColor" aria-hidden="true"><path d={chevron}></path></svg>
+      <span class="sr-only">Next format</span>
+    </button>
+  </div>
+</section>
+
+<style>
+  /* The thin divider is hidden next to the selected tab, as on the live site. */
+  .residency-tab[aria-selected='true'] + .residency-divider,
+  .residency-divider:has(+ .residency-tab[aria-selected='true']) {
+    visibility: hidden;
+  }
+  .residency-photo {
+    box-shadow:
+      0 0.8px 2.4px -0.6px rgb(0 0 0 / 0.03),
+      0 2.4px 7.2px -1.25px rgb(0 0 0 / 0.03),
+      0 6.4px 19px -1.9px rgb(0 0 0 / 0.03),
+      0 20px 60px -2.5px rgb(0 0 0 / 0.03);
+  }
+</style>
+
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>('[data-residency]')) {
+    const tabs = [...section.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...section.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    let current = 0;
+    const show = (index: number, focus = false) => {
+      current = (index + panels.length) % panels.length;
+      panels.forEach((panel, i) => (panel.hidden = i !== current));
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === current));
+        tab.tabIndex = i === current ? 0 : -1;
+      });
+      if (focus) tabs[current].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i));
+      // Arrow keys move between tabs, as screen-reader users expect.
+      tab.addEventListener('keydown', (e) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (move) {
+          e.preventDefault();
+          show(current + move, true);
+        } else if (e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          show(e.key === 'Home' ? 0 : panels.length - 1, true);
+        }
+      });
+    });
+    for (const button of section.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+    }
+  }
+</script>

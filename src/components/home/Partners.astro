@@ -1,0 +1,108 @@
+---
+// "A project by" Formak Estudio, then a scrolling row of "Powered by" partner logos.
+import Photo from '../Photo.astro';
+import { partners } from '../../data/home';
+
+interface Props {
+  /** Logo files to leave out on this page (the Bali page shows every partner except partner-03). */
+  skip?: string[];
+}
+const { skip = [] } = Astro.props;
+const logos = partners.poweredBy.logos.filter((logo) => !skip.includes(logo.file));
+
+// The strip moves at 50 px per second, as measured on the live site. One loop is one full set of logos
+// (each logo plus the space after it), so the duration follows from the width of the set.
+const SPEED = 50;
+const phoneSet = logos.reduce((sum, l) => sum + Math.round((l.width * 36) / l.height) + 32, 0);
+const wideSet = logos.reduce((sum, l) => sum + l.width + 80, 0);
+const marqueeTimes = `--marquee-phone:${(phoneSet / SPEED).toFixed(1)}s;--marquee-wide:${(wideSet / SPEED).toFixed(1)}s`;
+---
+
+<section class="bg-off-white-tint-600 px-6 pt-[88px] pb-0 wide:px-16 desktop:px-16 wide:py-[120px] desktop:py-[120px]">
+  <div data-reveal="up" class="flex flex-col gap-6 wide:flex-row desktop:flex-row wide:items-center desktop:items-center wide:gap-0 desktop:gap-0">
+    <h2 class="partner-label wide:w-[210px] desktop:w-[210px] wide:shrink-0 desktop:shrink-0">{partners.projectBy.label}</h2>
+    <Photo src={partners.projectBy.logo} alt={partners.projectBy.name} class="h-11 w-[169px] wide:h-14 desktop:h-14 wide:w-[215px] desktop:w-[215px]" />
+  </div>
+
+  <div data-reveal="up" class="partner-rule my-10 h-px wide:my-[40px] desktop:my-[40px]" aria-hidden="true"></div>
+
+  <div data-reveal="up" class="flex flex-col gap-6 pb-[88px] wide:flex-row desktop:flex-row wide:items-center desktop:items-center wide:gap-0 desktop:gap-0 wide:pb-0 desktop:pb-0">
+    <h2 class="partner-label wide:w-[194px] desktop:w-[194px] wide:shrink-0 desktop:shrink-0">{partners.poweredBy.label}</h2>
+    <div class="marquee -mx-6 overflow-hidden wide:mx-0 desktop:mx-0 wide:flex-1 desktop:flex-1" role="group" aria-label="Partner logos">
+      <ul class="marquee-track flex w-max items-center" style={marqueeTimes}>
+        {
+          [...logos, ...logos].map((logo, i) => (
+            <li aria-hidden={i >= logos.length ? 'true' : undefined} class="shrink-0 pr-8 wide:pr-20 desktop:pr-20">
+              <Photo
+                src={`/images/home/partners/${logo.file}`}
+                alt=""
+                class="partner-logo"
+                width={logo.width}
+                height={logo.height}
+                style={`--w:${logo.width}px;--h:${logo.height}px;--pw:${Math.round((logo.width * 36) / logo.height)}px`}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partner-label {
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-terracota-shade-800);
+  }
+  /* Line between the two rows: dark on the left, fading into the background, as on the live site. */
+  .partner-rule {
+    background: linear-gradient(90deg, var(--color-terracota-shade-800) 52.2%, var(--color-off-white-tint-600) 88.8%);
+  }
+  /* Phone: every logo is 36 px tall. Tablet and desktop: the sizes used on the live site. */
+  :global(.partner-logo) {
+    width: var(--pw);
+    height: 36px;
+    object-fit: contain;
+  }
+  .marquee-track {
+    animation: marquee var(--marquee-phone) linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Tablet (except pages that use the phone layout on tablet, as on the live site) and desktop. */
+  @media (min-width: 810px) and (max-width: 1439.98px) {
+    :global(body:not(.compact-tablet)) .partner-label {
+      font-size: var(--text-subheading);
+    }
+    :global(body:not(.compact-tablet) .partner-logo) {
+      width: var(--w);
+      height: var(--h);
+    }
+    :global(body:not(.compact-tablet)) .marquee-track {
+      animation-duration: var(--marquee-wide);
+    }
+  }
+  @media (min-width: 1440px) {
+    .partner-label {
+      font-size: var(--text-subheading);
+    }
+    :global(.partner-logo) {
+      width: var(--w);
+      height: var(--h);
+    }
+    .marquee-track {
+      animation-duration: var(--marquee-wide);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

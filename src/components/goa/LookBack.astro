@@ -1,0 +1,56 @@
+---
+// "A look back at the journey": three rows, each a large number filled with a photo beside a question.
+// Rows alternate sides on tablet and desktop; on phones each number sits above its text.
+import Photo from '../Photo.astro';
+import { lookBack } from '../../data/goa';
+---
+
+<section class="px-6 pt-20 pb-10 tablet:px-16 tablet:py-[100px]">
+  <p data-reveal="up" class="eyebrow">{lookBack.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2 max-w-[553px]">{lookBack.title}</h2>
+
+  <ol class="mt-14 flex flex-col gap-[88px] tablet:gap-[132px]">
+    {
+      lookBack.groups.map((group, i) => (
+        <li class:list={['flex flex-col gap-10 tablet:flex-row tablet:items-center tablet:justify-center tablet:gap-10 desktop:gap-24', i % 2 === 1 && 'tablet:flex-row-reverse']}>
+          <Photo
+            src={group.image.src}
+            alt={group.image.alt}
+            width={group.image.width}
+            height={group.image.height}
+            data-reveal={i === 1 ? 'right' : 'left'}
+            class="lookback-number h-auto w-[120px] shrink tablet:w-[var(--w)]"
+            style={`--w:${group.image.width}px`}
+          />
+          <div data-reveal="left" class="tablet:w-[460px] tablet:shrink-0">
+            <h3 class="text-ui-14 leading-none font-medium tracking-[2px] text-terracota uppercase desktop:text-terracota-shade-600">
+              {group.who}
+            </h3>
+            <p class="lookback-quote item-title relative mt-5 pl-5 text-terracota! desktop:text-terracota-shade-200!">
+              {group.question}
+            </p>
+            <p class="body-copy mt-5">{group.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  /* The short vertical bar beside each question, a Terracota gradient as on the live site. */
+  .lookback-quote::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    border-radius: 8px;
+    background: linear-gradient(var(--color-terracota), var(--color-terracota-shade-400));
+  }
+  @media (min-width: 810px) and (max-width: 1439px) {
+    /* Numbers shrink a little on tablets so number and text fit side by side. */
+    :global(.lookback-number) {
+      max-width: 40%;
+    }
+  }
+</style>

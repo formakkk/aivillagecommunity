@@ -1,0 +1,26 @@
+---
+// Short photo banner with the page title, used on Contact Us and Privacy Policy.
+import Photo from './Photo.astro';
+
+interface Props {
+  title: string;
+  image: string;
+  alt: string;
+  /** Privacy Policy: the desktop banner (320 px tall, large title) at every size, as on the live site.
+      Contact Us: a 240 px banner with a smaller title on phone and tablet. */
+  tall?: boolean;
+}
+const { title, image, alt, tall = false } = Astro.props;
+---
+
+<section
+  id="hero"
+  class:list={[
+    'relative isolate overflow-hidden bg-marroon-shade-800 px-16',
+    tall ? 'h-80 pt-[180px]' : 'h-60 pt-[146px] desktop:h-80 desktop:pt-[180px]',
+  ]}
+>
+  <Photo src={image} alt={alt} loading="eager" class="absolute inset-0 -z-20 h-full w-full object-cover object-right" />
+  <div class="absolute inset-0 -z-10 bg-marroon-shade-800/70" aria-hidden="true"></div>
+  <h1 class:list={['section-title text-off-white-tint-800!', tall && 'text-h2! leading-[1.2]!']}>{title}</h1>
+</section>

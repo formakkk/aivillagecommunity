@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGE_META } from '../data/site';
+import Hero from '../components/bali/Hero.astro';
+import Partners from '../components/home/Partners.astro';
+import Overview from '../components/bali/Overview.astro';
+import Beyond from '../components/bali/Beyond.astro';
+import Experience from '../components/bali/Experience.astro';
+import Residency from '../components/bali/Residency.astro';
+import Pricing from '../components/bali/Pricing.astro';
+import Journey from '../components/bali/Journey.astro';
+import JoinBali from '../components/home/JoinBali.astro';
+import { join } from '../data/bali';
+---
+
+<BaseLayout title={PAGE_META.bali.title} description={PAGE_META.bali.description} compactTablet>
+  <Hero />
+  <Partners skip={['partner-03.jpeg']} />
+  <Overview />
+  <Beyond />
+  <Experience />
+  <Residency />
+  <Pricing />
+  <Journey />
+  <JoinBali eyebrow={join.eyebrow} title={join.title} button={join.button} />
+</BaseLayout>

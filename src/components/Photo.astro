@@ -1,0 +1,37 @@
+---
+// An image from public/images/. If the file hasn't been added yet, a neutral brand-coloured
+// placeholder of the same size is shown instead, so layouts can be checked before photos arrive.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
+  style?: string;
+  /** Scroll reveal, see src/scripts/reveal.ts */
+  'data-reveal'?: 'up' | 'left' | 'right' | 'right-scale';
+  'data-reveal-delay'?: number;
+}
+
+const { src, alt, class: className, loading = 'lazy', width, height, style, ...reveal } = Astro.props;
+const exists = existsSync(join(process.cwd(), 'public', src));
+---
+
+{
+  exists ? (
+    <img src={src} alt={alt} class={className} style={style} loading={loading} decoding="async" width={width} height={height} {...reveal} />
+  ) : (
+    <div
+      class:list={['bg-off-white-shade-200', className]}
+      style={style}
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
+      data-placeholder={src}
+      {...reveal}
+    />
+  )
+}

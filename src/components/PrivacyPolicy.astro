@@ -1,0 +1,61 @@
+---
+// The Privacy Policy text: title, two date chips, then headed sections of paragraphs and bulleted lists.
+import { privacy } from '../data/privacy';
+---
+
+<section class="px-6 py-20 desktop:px-16">
+  <p data-reveal="up" class="eyebrow">{privacy.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2">{privacy.title}</h2>
+
+  <ul data-reveal="up" class="mt-[30px] flex flex-wrap gap-5 desktop:mt-14 desktop:gap-6">
+    {
+      privacy.chips.map((chip) => (
+        <li class="eyebrow rounded-2xl bg-off-white px-4 py-2 leading-[1.6]! desktop:leading-none!">{chip}</li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-[30px] flex flex-col gap-[30px] desktop:mt-14 desktop:gap-14">
+    {
+      privacy.sections.map((section) => (
+        <div>
+          <h3 id={section.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="item-title scroll-mt-28 text-terracota! desktop:text-terracota-shade-200!">{section.heading}</h3>
+          <div class="mt-4 flex flex-col gap-4">
+            {section.blocks.map((block) =>
+              Array.isArray(block) ? (
+                <ul class="body-copy list-disc pl-6">
+                  {block.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="body-copy">{block}</p>
+              ),
+            )}
+          </div>
+        </div>
+      ))
+    }
+
+    <div>
+      <h3 class="item-title text-terracota! desktop:text-terracota-shade-200!">{privacy.contact.heading}</h3>
+      <div class="mt-4 flex flex-col gap-3">
+        <p class="body-copy">{privacy.contact.intro}</p>
+        {
+          privacy.contact.lines.map((line) => (
+            <p class="body-copy">
+              <strong>{line.label}</strong>{' '}
+              {line.href ? (
+                <a href={line.href} class="underline-offset-2 hover:underline">
+                  {line.text}
+                </a>
+              ) : (
+                line.text
+              )}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

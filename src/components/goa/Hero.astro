@@ -1,0 +1,42 @@
+---
+// Goa hero: full-height photo under a dark overlay, the headline, a short intro and three stats.
+import Photo from '../Photo.astro';
+import { hero } from '../../data/goa';
+---
+
+<section id="hero" class="relative isolate flex h-[640px] flex-col justify-end overflow-hidden bg-terracota-shade-600 px-6 pb-16 tablet:h-[812px] tablet:px-16 tablet:pb-40">
+  <Photo
+    src={hero.image.src}
+    alt={hero.image.alt}
+    loading="eager"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-bottom tablet:object-center"
+  />
+  <!-- Dark overlay (64%), in the darkest brand shade instead of pure black. -->
+  <div class="absolute inset-0 -z-10 bg-marroon-shade-800/64" aria-hidden="true"></div>
+
+  <h1 data-reveal="up" class="section-title max-w-[342px] text-off-white-tint-800! tablet:max-w-[600px]">
+    {hero.lines.map((line) => <span class="block">{line}</span>)}
+  </h1>
+
+  <p data-reveal="up" class="mt-3 hidden max-w-[600px] text-ui-16 leading-[1.6] text-off-white-tint-800 tablet:block">
+    {hero.intro.map((line, i) => (i === 0 ? line : [<br />, line]))}
+  </p>
+
+  <ul class="mt-10 flex text-off-white-tint-800 tablet:mt-10" aria-label="The Goa edition in numbers">
+    {
+      hero.stats.map((stat, i) => (
+        <li data-reveal="up" class:list={['flex', i > 0 && 'border-l border-off-white-tint-800 pl-4 tablet:pl-5', i < hero.stats.length - 1 && 'pr-4 tablet:pr-5']}>
+          <div class="text-ui-14 leading-[1.6] tablet:hidden">
+            {stat.phone.map((line) => <span class="block max-w-[125px]">{line}</span>)}
+          </div>
+          <div class="hidden tablet:block">
+            <p class="min-w-40 text-ui-28 leading-[1.2] font-medium whitespace-nowrap">
+              {stat.title.map((line) => <span class="block">{line}</span>)}
+            </p>
+            <p class="mt-3 text-ui-16 leading-[1.6]">{stat.caption}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

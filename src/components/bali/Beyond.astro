@@ -1,0 +1,27 @@
+---
+// "Beyond The 4 Days": four cards on Terracota, with a large faint outline of the logomark behind them.
+import logomarkOutline from '../../assets/logomark-outline.svg?raw';
+import { beyond } from '../../data/bali';
+---
+
+<section class="relative isolate overflow-hidden bg-terracota px-6 py-20 desktop:px-16 desktop:py-[120px]">
+  <span
+    class="absolute top-[299px] left-0 -z-10 block w-[878px] text-off-white/30 desktop:top-[-3px] desktop:left-[calc(100%-444px)] [&_svg]:h-auto [&_svg]:w-full"
+    aria-hidden="true"
+    set:html={logomarkOutline}
+  />
+
+  <p data-reveal="up" class="eyebrow text-off-white!">{beyond.eyebrow}</p>
+  <h2 data-reveal="up" class="section-title mt-2 text-off-white-tint-800!">{beyond.title}</h2>
+
+  <ul class="mt-10 grid gap-9 desktop:mt-14 desktop:grid-cols-2 desktop:gap-x-9 desktop:gap-y-14 desktop:px-3">
+    {
+      beyond.items.map((item) => (
+        <li data-reveal="up" class="rounded-[11px] bg-off-white-tint-800 px-12 py-10">
+          <h3 class="item-title">{item.title}</h3>
+          <p class="body-copy mt-4 text-ui-16!">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
