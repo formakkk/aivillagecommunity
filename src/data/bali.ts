@@ -130,7 +130,7 @@ export const experience = {
 
 export const residency = {
   eyebrow: 'What to expect',
-  title: 'Inside the Residency',
+  title: 'Inside the Residency (from Goa)',
   items: [
     {
       label: 'Working Labs',
@@ -207,10 +207,11 @@ export const journey = {
   eyebrow: 'The Journey',
   title: ['Three working groups', 'One journey toward AI leadership.'],
   days: [
-    { label: 'Day 01', title: 'Pause & Connect', text: 'Arrive, slow down, and meet people you’ll spend the next five days with.', color: 'bg-terracota-shade-200', icon: 'day-01' },
-    { label: 'Day 02', title: 'See Clearly', text: 'See what AI changes. Challenge assumptions, explore possibilities, and find your opportunity.', color: 'bg-olive-shade-200', icon: 'day-02' },
-    { label: 'Day 03', title: 'Build Something', text: 'Bring your challenge. Explore ideas, test approaches, and discover what AI means for you.', color: 'bg-off-white-shade-600', icon: 'day-03' },
-    { label: 'Day 04', title: 'Lead Forward', text: 'Decide what comes next. Leave with priorities, direction, and people for the journey ahead.', color: 'bg-marroon', icon: 'day-04' },
+    { label: 'Day 01', title: 'The Opening Circle', text: 'Meet the village. Meet your pod. Get to work on the problem in front of you.', color: 'bg-terracota-shade-200', icon: 'day-01' },
+    { label: 'Day 02', title: 'The Honest Mirror', text: 'Name your edge: what to keep, learn, relearn and let go. Pods build.', color: 'bg-olive-shade-200', icon: 'day-02' },
+    { label: 'Day 03', title: 'The Still Point', text: 'A day to go deeper inward. Healing sessions, breathwork and time in nature, with the work on yourself at the centre.', color: 'bg-off-white-shade-600', icon: 'day-03' },
+    { label: 'Day 04', title: 'Deep Work', text: 'Back in your pod, clearer. Build, test with real people, sharpen.', color: 'bg-marroon', icon: 'day-04' },
+    { label: 'Day 05', title: 'Show Your Work', text: 'Pods present to the village. Your next move. The closing circle.', color: 'bg-yellow-shade-400', icon: 'day-05' },
   ],
 };
 
