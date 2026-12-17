@@ -4,19 +4,21 @@ import { PAGE_META } from '../data/site';
 import Hero from '../components/bali/Hero.astro';
 import Partners from '../components/home/Partners.astro';
 import Overview from '../components/bali/Overview.astro';
+import Quote from '../components/home/Quote.astro';
 import Beyond from '../components/bali/Beyond.astro';
 import Experience from '../components/bali/Experience.astro';
 import Residency from '../components/bali/Residency.astro';
 import Pricing from '../components/bali/Pricing.astro';
 import Journey from '../components/bali/Journey.astro';
 import JoinBali from '../components/home/JoinBali.astro';
-import { join } from '../data/bali';
+import { join, quote } from '../data/bali';
 ---
 
 <BaseLayout title={PAGE_META.bali.title} description={PAGE_META.bali.description} compactTablet>
   <Hero />
   <Partners skip={['partner-03.jpeg']} />
   <Overview />
+  <Quote variant="light" lines={quote.lines} />
   <Beyond />
   <Experience />
   <Residency />

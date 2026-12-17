@@ -34,7 +34,7 @@ The live site has 7 static pages (5 are migrated) with no CMS, no custom code an
 | --- | --- | --- |
 | `/` | Home | 13 sections: Navbar, Hero, Partners, The Why, Our Next Villages, Why Now, Quote 1, Speakers, Take away, Quote 2, Beyond the village, Join Bali Edition, Footer |
 | `/goa-edition` | Past Edition | Photo-heavy recap of the Goa edition |
-| `/bali-edition` | Upcoming Edition | Bali 25–28 Feb 2027 |
+| `/bali-edition` | Upcoming Edition | Bali 24–28 Feb 2027 |
 | `/contact-us` | Contact Us | Contact form |
 | `/application-form` | Apply Now | Left out of the migration; the old address redirects to the Google Form |
 | `/application-submitted` | none | Left out of the migration; the old address redirects to the Google Form |

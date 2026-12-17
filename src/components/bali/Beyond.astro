@@ -1,5 +1,6 @@
 ---
-// "Beyond The 4 Days": four cards on Terracota, with a large faint outline of the logomark behind them.
+// "Beyond The 5 Days": what each track takes home, as cards on Terracota (Executive Programme, then Village
+// Fellowship), with a large faint outline of the logomark behind them.
 import logomarkOutline from '../../assets/logomark-outline.svg?raw';
 import { beyond } from '../../data/bali';
 ---
@@ -14,14 +15,19 @@ import { beyond } from '../../data/bali';
   <p data-reveal="up" class="eyebrow text-off-white!">{beyond.eyebrow}</p>
   <h2 data-reveal="up" class="section-title mt-2 text-off-white-tint-800!">{beyond.title}</h2>
 
-  <ul class="mt-10 grid gap-9 desktop:mt-14 desktop:grid-cols-2 desktop:gap-x-9 desktop:gap-y-14 desktop:px-3">
-    {
-      beyond.items.map((item) => (
-        <li data-reveal="up" class="rounded-[11px] bg-off-white-tint-800 px-12 py-10">
-          <h3 class="item-title">{item.title}</h3>
-          <p class="body-copy mt-4 text-ui-16!">{item.text}</p>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    beyond.groups.map((group, g) => (
+      <div class:list={[g === 0 ? 'mt-10 desktop:mt-14' : 'mt-16 desktop:mt-20']}>
+        <h3 data-reveal="up" class="text-[19px] leading-[1.3] font-semibold tracking-[1px] text-off-white-tint-800 uppercase desktop:px-3">{group.name}</h3>
+        <ul class="mt-6 grid gap-6 desktop:grid-cols-3 desktop:gap-x-9 desktop:gap-y-9 desktop:px-3">
+          {group.items.map((item, i) => (
+            <li data-reveal="up" data-reveal-delay={(i % 3) * 0.2} class="rounded-[11px] bg-off-white-tint-800 px-8 py-8 desktop:px-10">
+              <h4 class="item-title">{item.title}</h4>
+              {item.text && <p class="body-copy mt-3 text-ui-16!">{item.text}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
 </section>
