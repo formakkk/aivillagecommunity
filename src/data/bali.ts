@@ -4,10 +4,16 @@
 const img = (file: string) => `/images/bali/${file}.webp`;
 
 export const hero = {
-  image: { src: img('hero'), alt: 'White Bali resort with an infinity pool surrounded by greenery' },
+  // Background video (from Ana, 17 Dec 2026), web-sized copies without sound. The video carries its own words
+  // ("AI VILLAGE / Bali Edition", the dates), so the hero shows only the button over it (Ana's choice).
+  // Phones and tablets get a vertical version: the whole video in the middle, over a blurred copy of itself,
+  // so no words are cut off at any screen shape. The poster shows while it loads and for visitors who ask for reduced motion.
+  video: '/images/bali/hero-video.mp4',
+  videoPhone: '/images/bali/hero-video-phone.mp4',
+  poster: '/images/bali/hero-poster.webp',
   name: 'AI Village',
   edition: 'Bali Edition',
-  dates: '25-28 February 2027',
+  dates: '24-28 February 2027',
   button: 'Join The Bali Cohort',
 };
 

@@ -35,7 +35,7 @@ export const PAGE_META = {
   home: {
     title: 'AI Village - A Growing Community of Women in AI',
     description:
-      'A community and residency for women founders, leaders and investors navigating AI. Next stop: Bali Edition, 25–28 February 2027.',
+      'A community and residency for women founders, leaders and investors navigating AI. Next stop: Bali Edition, 24–28 February 2027.',
   },
   goa: {
     title: 'Goa Edition | AI Village',
@@ -43,7 +43,7 @@ export const PAGE_META = {
       "Look back at AI Village's first edition in Goa: a sold-out gathering of women founders, leaders, technologists and investors navigating AI together.",
   },
   bali: {
-    title: 'Bali Edition, 25–28 Feb 2027 | AI Village',
+    title: 'Bali Edition, 24–28 Feb 2027 | AI Village',
     description:
       'A 4-day residency in Bali for women founders, CXOs and investors leading in the AI era. Gain strategic clarity and a trusted circle to build with.',
   },

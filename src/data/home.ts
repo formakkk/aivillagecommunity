@@ -20,7 +20,7 @@ export const hero = {
       [' to build with.', false],
     ],
   ] as [string, boolean][][],
-  nextStop: 'Next Stop: Bali Edition 25-28 Feb 2027',
+  nextStop: 'Next Stop: Bali Edition 24-28 Feb 2027',
   button: 'Join Bali Edition',
   videoDesktop: '/images/home/hero-desktop.mp4',
   videoPhone: '/images/home/hero-phone.mp4',
@@ -65,7 +65,7 @@ export const villages = {
   items: [
     {
       place: 'Bali, Indonesia',
-      date: '25-28 Feb 2027',
+      date: '24-28 Feb 2027',
       status: 'Applications Open',
       open: true,
       href: '/bali-edition#hero',
