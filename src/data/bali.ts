@@ -19,7 +19,13 @@ export const hero = {
 
 export const overview = {
   eyebrow: 'Overview',
-  title: 'What is Bali Edition?',
+  title: 'THE NEXT MOVE',
+  intro: [
+    'You built a career on knowing what comes next. AI just changed what next looks like.',
+    'Five days. Twenty women. Bali.',
+    'Leave with your next move.',
+  ],
+  dates: '24-28 February 2027',
   image: { src: img('overview-temple'), alt: 'Carved Balinese temple gates with tall bamboo penjor poles at sunset' },
   whoTitle: 'Who is it for?',
   fellowship: {

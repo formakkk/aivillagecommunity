@@ -6,30 +6,39 @@ import { hero } from '../../data/bali';
 import { APPLY_URL } from '../../data/site';
 ---
 
-<section
-  id="hero"
-  class="relative isolate flex h-[762px] flex-col justify-end overflow-hidden bg-marroon-shade-800 px-6 pb-[160px] desktop:px-16 desktop:pb-[200px]"
->
-  <video
-    class="absolute inset-0 -z-20 h-full w-full object-cover"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    poster={hero.poster}
+<!-- Phones (below 600 px): the tall version of the video, buttons over its blurred lower part.
+     600-1279 px: the 16:9 video at its own shape, buttons on a blurred band just under it.
+     1280 px and up: the 16:9 video (anchored to its bottom edge if the screen is short), buttons in the
+     strip along its bottom, which stays clear of every word in the video. -->
+<section id="hero" class="relative isolate flex flex-col overflow-hidden bg-marroon-shade-800">
+  <img
+    src={hero.poster}
+    alt=""
     aria-hidden="true"
-    data-hero-video
-  >
-    <source src={hero.videoPhone} type="video/mp4" media="(max-width: 1439.98px)" />
-    <source src={hero.video} type="video/mp4" />
-  </video>
-  <div class="absolute inset-0 -z-10 bg-marroon-shade-800/60" aria-hidden="true"></div>
+    class="absolute inset-0 -z-30 hidden h-full w-full scale-110 object-cover blur-2xl brightness-50 min-[600px]:block min-[1280px]:hidden"
+  />
+  <div class="relative h-[762px] min-[600px]:aspect-video min-[600px]:h-auto min-[1280px]:aspect-auto min-[1280px]:h-[min(56.25vw,100svh)]">
+    <video
+      class="absolute inset-0 h-full w-full object-cover min-[1280px]:object-bottom"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={hero.poster}
+      aria-hidden="true"
+      data-hero-video
+    >
+      <source src={hero.videoPhone} type="video/mp4" media="(max-width: 599.98px)" />
+      <source src={hero.video} type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 bg-marroon-shade-800/15" aria-hidden="true"></div>
+  </div>
 
-  <h1 class="text-[36px] leading-[1.2] font-semibold tracking-[1px] text-off-white-tint-800 desktop:text-[56px]">{hero.title}</h1>
-  <p data-reveal="up" class="mt-4 text-ui-14 leading-[1.6] tracking-[1px] text-off-white-tint-800 desktop:text-ui-16">{hero.dates}</p>
+  <!-- The video carries its own words, so the page title is for screen readers and search engines only. -->
+  <h1 class="sr-only">AI Village Bali Edition, {hero.dates.toLowerCase().replace('february', 'February')}</h1>
 
-  <div data-reveal="up" class="mt-8 flex flex-col items-start gap-3 tablet:flex-row tablet:gap-4">
+  <div data-reveal="up" class="absolute bottom-[120px] left-6 flex flex-col items-start gap-3 min-[600px]:static min-[600px]:flex-row min-[600px]:gap-4 min-[600px]:px-6 min-[600px]:py-5 min-[1280px]:absolute min-[1280px]:bottom-4 min-[1280px]:left-6 min-[1280px]:p-0 desktop:left-16">
     {
       hero.buttons.map((label) => (
         <a href={APPLY_URL} target="_blank" rel="noopener" class="glass-button group">

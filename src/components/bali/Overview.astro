@@ -1,5 +1,5 @@
 ---
-// "What is Bali Edition?": temple photo beside who it is for (the two tracks: Village Fellowship and the
+// Overview: "THE NEXT MOVE" with its intro and dates, then the temple photo beside who it is for (the two tracks: Village Fellowship and the
 // Executive Programme with its two pods) and what you will gain. Desktop: photo | text. Phone and tablet: stacked.
 import Photo from '../Photo.astro';
 import { overview } from '../../data/bali';
@@ -11,6 +11,10 @@ const { fellowship, executive } = overview;
   <div class="px-6 desktop:px-16">
     <p data-reveal="up" class="eyebrow">{overview.eyebrow}</p>
     <h2 data-reveal="up" class="section-title mt-2">{overview.title}</h2>
+    <div data-reveal="up" class="mt-6 flex max-w-[720px] flex-col gap-3">
+      {overview.intro.map((line) => <p class="text-ui-16 leading-[1.6] text-marroon desktop:text-ui-18">{line}</p>)}
+    </div>
+    <p data-reveal="up" class="mt-6 text-ui-14 leading-[1.6] font-semibold tracking-[1px] text-terracota uppercase">{overview.dates}</p>
   </div>
 
   <div class="mt-14 grid gap-8 desktop:grid-cols-[minmax(0,634fr)_minmax(0,742fr)] desktop:gap-[108px]">
