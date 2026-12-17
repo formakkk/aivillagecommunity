@@ -20,7 +20,7 @@ export const hero = {
 export const overview = {
   eyebrow: 'Overview',
   title: 'What is Bali Edition?',
-  image: { src: img('overview-temple'), alt: 'Rustic Balinese temple surrounded by lush greenery and a river' },
+  image: { src: img('overview-temple'), alt: 'Carved Balinese temple gates with tall bamboo penjor poles at sunset' },
   items: [
     {
       title: 'Who is it for?',
