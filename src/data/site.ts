@@ -45,7 +45,7 @@ export const PAGE_META = {
   bali: {
     title: 'Bali Edition, 24–28 Feb 2027 | AI Village',
     description:
-      'A 4-day residency in Bali for women founders, CXOs and investors leading in the AI era. Gain strategic clarity and a trusted circle to build with.',
+      'A 5-day residency in Bali for women founders, CXOs and investors leading in the AI era. Gain strategic clarity and a trusted circle to build with.',
   },
   contact: {
     title: 'Contact Us | AI Village',

@@ -1,65 +1,94 @@
-// Text and photos for the Bali Edition page (/bali-edition), copied from the live Framer site.
+// Text and photos for the Bali Edition page (/bali-edition). Copy updated by Ana on 17 Dec 2026 (two tracks:
+// Village Fellowship and Executive Programme).
 // Edit wording, dates or the fee here; the layout lives in src/components/bali/.
 
 const img = (file: string) => `/images/bali/${file}.webp`;
 
 export const hero = {
-  // Background video (from Ana, 17 Dec 2026), web-sized copies without sound. The video carries its own words
-  // ("AI VILLAGE / Bali Edition", the dates), so the hero shows only the button over it (Ana's choice).
-  // Phones and tablets get a vertical version: the whole video in the middle, over a blurred copy of itself,
-  // so no words are cut off at any screen shape. The poster shows while it loads and for visitors who ask for reduced motion.
+  // Background video (from Ana, 17 Dec 2026), web-sized copies without sound. A version without words is on its
+  // way from Ana; until then the current video (which has its own words) plays behind the title.
+  // Phones and tablets get a vertical version: the whole video in the middle, over a blurred copy of itself.
+  // The poster shows while it loads and for visitors who ask for reduced motion.
   video: '/images/bali/hero-video.mp4',
   videoPhone: '/images/bali/hero-video-phone.mp4',
   poster: '/images/bali/hero-poster.webp',
-  name: 'AI Village',
-  edition: 'Bali Edition',
-  dates: '24-28 February 2027',
-  button: 'Join The Bali Cohort',
+  title: 'THE NEXT MOVE',
+  dates: '24-28 FEBRUARY 2027',
+  buttons: ['Apply for the Fellowship', 'Join the Executive Programme'],
 };
 
 export const overview = {
   eyebrow: 'Overview',
   title: 'What is Bali Edition?',
   image: { src: img('overview-temple'), alt: 'Carved Balinese temple gates with tall bamboo penjor poles at sunset' },
-  items: [
-    {
-      title: 'Who is it for?',
-      text: 'For women making decisions without a playbook. Founders, leaders, operators, investors, and domain experts questioning what AI changes for their business, teams, industries, and work.',
-    },
-    {
-      title: 'Why should you come?',
-      text: 'Go beyond AI tools. Learn how leaders are reshaping products, teams, and growth with AI while solving your own challenges alongside peers who truly understand the journey.',
-    },
-    {
-      title: 'What will you gain?',
-      text: 'A clearer direction for what comes next. Leave with new perspectives, practical AI insights, progress on the challenge brought into the room, and a group of people to continue learning and building with.',
-    },
-    {
-      title: 'Why a 4-day residency?',
-      text: "You can't rethink how you lead between calls. Four uninterrupted days give you the space to think deeply, build intentionally, and form relationships that last beyond the residency.",
-    },
+  whoTitle: 'Who is it for?',
+  fellowship: {
+    name: 'Village Fellowship',
+    intro: 'Two problems the industry needs solved. Senior women lead them. The work is published under your names.',
+    expertise: 'Expertise we select for: Technology · Product · Research · Industry · Growth',
+    text: 'Lend your judgment in the Fellowship to the problem that matters. Your name goes on the result.',
+    status: '1 Problem statement open',
+  },
+  executive: {
+    name: 'Executive Programme',
+    intro: 'For leaders who would rather shape AI decisions than inherit them.',
+    pods: [
+      {
+        name: 'Built to Bought Pod',
+        audience: [
+          'Founders with a live AI product and first users or revenue, ready to find buyers and price with confidence',
+          'Intrapreneurs at Director level or above, carrying an AI product or new business line that needs adoption inside or customers outside',
+        ],
+        status: '2 spots left',
+      },
+      {
+        name: "The Maker's Studio",
+        audience: [
+          'For senior leaders in finance, HR, operations, legal, healthcare, marketing, sales, education or consulting. No code. One real problem from your work. One tool you built yourself.',
+        ],
+        status: '2 spots left',
+      },
+    ],
+  },
+  gainTitle: 'What will you gain?',
+  gainIntro: 'Your judgment took twenty years to build. AI decisions are being made now. Be in them.',
+  gains: [
+    { title: 'Judgment, not just tools', text: 'when to use AI, when not to, and who is accountable' },
+    { title: 'Your edge, mapped', text: 'what to keep, learn, relearn and let go' },
+    { title: 'Learn by building', text: 'bring a real problem and build your own AI agent to solve it, guided step by step. No code needed.' },
+    { title: 'Find your village', text: 'the start of friendships that stay with you long after Bali' },
+    { title: 'Fully hosted', text: 'stay, meals, yoga, sound healing and a cultural evening. All you do is show up.' },
   ],
 };
 
+export const quote = {
+  lines: ['Come for five days.', 'Stay for the women who will still pick up the phone five years from now.'],
+};
+
+// Each card: a short title, then (where there is one) what it means.
 export const beyond = {
   eyebrow: 'What stays',
-  title: 'Beyond The 4 Days',
-  items: [
+  title: 'Beyond The 5 Days',
+  groups: [
     {
-      title: 'A Global Village',
-      text: "The relationships don't end with the residency. Stay connected to a community of women across countries, through an active WhatsApp network where you'll keep sharing opportunities, job openings, perspectives, and support long after the Village.",
+      name: 'Executive Programme',
+      items: [
+        { title: 'AI Reality Map', text: 'what is really changing in your work and industry' },
+        { title: 'AI Leverage Map', text: 'where AI gives you the edge, and your personal AI stack' },
+        { title: "Your pod's work", text: 'a tested go-to-market plan, or a tool you built yourself' },
+        { title: 'Your 6-week Next Move', text: 'a plan you start the week you get home' },
+        { title: 'Access to the Fellows', text: 'five days working beside some of the sharpest minds in AI and industry' },
+        { title: 'A trusted circle that stays long after Bali' },
+      ],
     },
     {
-      title: 'A Trusted Circle',
-      text: 'Architecture, Agents & Tech Stack Labs: Evaluate agentic orchestration, no/low-code integrations, and technical moats before base models commoditize your product, with AI professionals you can turn to as your projects grow.',
-    },
-    {
-      title: 'An AI-Ready Playbook',
-      text: 'A practical blueprint with clear priorities and decision frameworks to build AI-ready teams, turn ideas into action, and lead with confidence. Yours to keep and put to work from day one.',
-    },
-    {
-      title: 'Your Next Steps',
-      text: 'Leave knowing what to work on next. Turn the conversations and ideas from the residency into clear priorities and actions to take forward, with follow-up catch-up and review sessions and free advisory from Formak Estudio.',
+      name: 'Village Fellowship',
+      items: [
+        { title: 'Shape the hard calls', text: 'how data is used, who it serves, and how the solution stays responsible and green' },
+        { title: 'Your thinking, published', text: 'a co-authored paper and prototype under your name' },
+        { title: 'A lasting contribution', text: 'your work becomes part of the AI Village knowledge hub, used by every edition after' },
+        { title: 'A trusted circle that stays long after Bali' },
+      ],
     },
   ],
 };
@@ -75,24 +104,20 @@ export const experience = {
       text: 'Long dinners, good food and conversations beyond introductions. A space for ideas, questions, and connections to emerge naturally.',
     },
     {
-      title: ['Grounding Throughout the Day'],
-      text: 'Small moments to pause, move, and reset throughout the day. Make space to breathe, reflect, and return to the conversations with clarity.',
+      title: ['Grounding Sessions'],
+      text: 'Small moments to pause, move, and reset throughout the day. Healing sessions to tune within, to find clarity for outside.',
     },
     {
       title: ['Walking', 'Conversations'],
-      text: 'A chance to continue the conversation while getting some fresh air. Walk, talk, and make space for ideas to unfold at a different pace.',
+      text: 'A chance to continue the conversation during the cultural walks in Bali.',
     },
     {
       title: ['Reflection', 'Time'],
-      text: 'Time to step back from a conversation and think. Write things down, follow a thought, or simply give yourself space to process what’s coming up.',
+      text: 'Time to step back from a conversation and think. Structured time & space for yourself to process what’s coming up.',
     },
     {
       title: ['Small Circle', 'Dialogues'],
       text: 'Dedicated pauses throughout the residency to process insights, capture ideas and translate learning into personal action.',
-    },
-    {
-      title: ['Sunset', 'Conversations'],
-      text: 'No agenda, no presentation, nowhere else to be. Some of the best ideas, collaborations, and friendships begin in these unplanned conversations.',
     },
   ],
 };
@@ -139,23 +164,44 @@ export const pricing = {
   image: { src: img('pricing-portrait'), alt: 'Portrait of a confident woman' },
   eyebrow: 'Essentials',
   title: 'Invest In Yourself',
-  includes: [
-    '4 Days / 3 Nights at a serene luxury estate in Bali',
-    'Full gourmet dining with dietary-tailored meals',
-    'Personalized AI Reflection Journal & pre-residency assessment',
-    'Post-residency 1-on-1 roadmap follow-up',
-    'Lifetime access to a global community of women leaders',
+  intro: 'Every seat includes stay, all meals, airport transfers, yoga, sound healing and a cultural evening.',
+  executive: {
+    name: 'Executive Programme',
+    includes: [
+      'An intake call to set your goal before you arrive',
+      "Your own pod: From Built to Bought or The Maker's Studio",
+      'Your AI Reality Map, AI Leverage Map and 6-week Next Move',
+      'Mentor time on your own work, with learning and building tools',
+      'Five days working beside the Fellows',
+      'Six weeks of follow-up after Bali',
+      'Gifts to take home',
+    ],
+    fees: [
+      { label: 'Early bird till 10th January', fee: '$ 2,500', note: 'Tax as applicable' },
+      { label: 'Standard from 11th January', fee: '$ 3,500', note: 'Tax as applicable' },
+    ],
+    button: 'Book your Executive seat',
+  },
+  fellowship: {
+    name: 'Village Fellowship',
+    text: 'Fellows give five days of expertise to a shared problem and commit to delivering the published work. In return, the Fellowship is subsidised.',
+    fee: 'Fee shared on selection.',
+    button: 'Apply for the Fellowship',
+  },
+  goodToKnowTitle: 'Good to know',
+  goodToKnow: [
+    'Flights to Bali are not included',
+    'Seats are transferable. Refunds until 15 January 2027.',
+    'Sending leaders from your company? Write to us for company packages.',
+    '50% on booking, balance by 31 January 2027. Early bird ends on 10 January or when seats fill.',
   ],
-  feeLabel: 'Residential fee',
-  fee: '$ 2,222',
-  feeNote: 'Tax excluded',
 };
 
 export const journey = {
   eyebrow: 'The Journey',
-  title: ['Four days. Four themes.', 'One journey toward AI leadership.'],
+  title: ['Three working groups', 'One journey toward AI leadership.'],
   days: [
-    { label: 'Day 01', title: 'Pause & Connect', text: 'Arrive, slow down, and meet people you’ll spend the next four days with.', color: 'bg-terracota-shade-200', icon: 'day-01' },
+    { label: 'Day 01', title: 'Pause & Connect', text: 'Arrive, slow down, and meet people you’ll spend the next five days with.', color: 'bg-terracota-shade-200', icon: 'day-01' },
     { label: 'Day 02', title: 'See Clearly', text: 'See what AI changes. Challenge assumptions, explore possibilities, and find your opportunity.', color: 'bg-olive-shade-200', icon: 'day-02' },
     { label: 'Day 03', title: 'Build Something', text: 'Bring your challenge. Explore ideas, test approaches, and discover what AI means for you.', color: 'bg-off-white-shade-600', icon: 'day-03' },
     { label: 'Day 04', title: 'Lead Forward', text: 'Decide what comes next. Leave with priorities, direction, and people for the journey ahead.', color: 'bg-marroon', icon: 'day-04' },

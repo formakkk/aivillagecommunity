@@ -1,5 +1,6 @@
 ---
-// Bali hero: background video with its own words (name and dates), a light overlay and the apply button.
+// Bali hero: background video under a dark overlay, the title, dates and the two apply buttons
+// (Fellowship and Executive Programme; both open the Google application form for now).
 import ArrowUpRight from '../icons/ArrowUpRight.astro';
 import { hero } from '../../data/bali';
 import { APPLY_URL } from '../../data/site';
@@ -7,7 +8,7 @@ import { APPLY_URL } from '../../data/site';
 
 <section
   id="hero"
-  class="relative isolate flex h-[762px] flex-col items-center justify-end overflow-hidden bg-marroon-shade-800 px-6 pb-[120px] desktop:px-16 desktop:pb-20"
+  class="relative isolate flex h-[762px] flex-col justify-end overflow-hidden bg-marroon-shade-800 px-6 pb-[160px] desktop:px-16 desktop:pb-[200px]"
 >
   <video
     class="absolute inset-0 -z-20 h-full w-full object-cover"
@@ -23,18 +24,21 @@ import { APPLY_URL } from '../../data/site';
     <source src={hero.videoPhone} type="video/mp4" media="(max-width: 1439.98px)" />
     <source src={hero.video} type="video/mp4" />
   </video>
-  <!-- A light overlay (20%) so the button and the menu stay readable while the video's own words show clearly. -->
-  <div class="absolute inset-0 -z-10 bg-marroon-shade-800/20" aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-marroon-shade-800/60" aria-hidden="true"></div>
 
-  <!-- The video says the name and dates; this heading is for screen readers and Google. -->
-  <h1 class="sr-only">{hero.name} {hero.edition}, {hero.dates}</h1>
+  <h1 class="text-[36px] leading-[1.2] font-semibold tracking-[1px] text-off-white-tint-800 desktop:text-[56px]">{hero.title}</h1>
+  <p data-reveal="up" class="mt-4 text-ui-14 leading-[1.6] tracking-[1px] text-off-white-tint-800 desktop:text-ui-16">{hero.dates}</p>
 
-  <div data-reveal="up">
-    <a href={APPLY_URL} target="_blank" rel="noopener" class="glass-button group">
-      {hero.button}
-      <ArrowUpRight class="size-2.5 transition-transform duration-200 group-hover:rotate-45" />
-      <span class="sr-only">(opens in a new tab)</span>
-    </a>
+  <div data-reveal="up" class="mt-8 flex flex-col items-start gap-3 tablet:flex-row tablet:gap-4">
+    {
+      hero.buttons.map((label) => (
+        <a href={APPLY_URL} target="_blank" rel="noopener" class="glass-button group">
+          {label}
+          <ArrowUpRight class="size-2.5 transition-transform duration-200 group-hover:rotate-45" />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      ))
+    }
   </div>
 </section>
 
